@@ -1,0 +1,85 @@
+.section {
+  margin-bottom: 48px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: 18px;
+}
+
+.card {
+  overflow: hidden;
+  border: 1px solid #ffffff1a;
+  background: #17211d;
+}
+
+.art {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0a100d;
+}
+
+.art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fallback {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: #405047;
+  font-size: 40px;
+  font-weight: 800;
+}
+
+.copy {
+  padding: 16px;
+}
+
+.copy h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.copy > p {
+  display: -webkit-box;
+  min-height: 36px;
+  overflow: hidden;
+  margin: 0 0 14px;
+  color: #9daaa2;
+  font-size: 12px;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.progressTrack {
+  height: 5px;
+  overflow: hidden;
+  background: #36443b;
+}
+
+.progressTrack span {
+  display: block;
+  height: 100%;
+  background: #c5f36b;
+  transition: width 250ms ease;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  margin: 7px 0 14px;
+  color: #9daaa2;
+  font-size: 11px;
+}
+
+.unavailable {
+  color: #9daaa2;
+  font-size: 12px;
+}

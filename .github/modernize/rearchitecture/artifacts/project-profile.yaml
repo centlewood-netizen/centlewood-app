@@ -1,0 +1,48 @@
+project:
+  scope_path: "."
+  loc: 33350
+  languages: [Python, JavaScript/TypeScript]
+  git: false
+  structure:
+    abonnement: "Top-level application area"
+    centlewood: "Django project and application packages"
+    frontend: "Next.js TypeScript frontend"
+    locale: "Localization resources"
+    media: "User/media assets"
+    ops: "Operational and deployment configuration"
+  notes: "Django + Next.js application; existing series catalog/detail/player frontend migration is already complete. Remaining UI migration must retain /fr|en|sw|rn/ locale prefixes and native Django /admin/."
+
+assessment:
+  change_type: rewrite
+  rationale: |
+    The request moves all remaining user-facing UI rendering from Django templates
+    and static CSS/JS into the existing Next.js TypeScript frontend while retaining
+    Django as the API/auth backend. This is a cross-rendering-stack rewrite of
+    multiple user-facing screens, not a version-only upgrade.
+  transformations:
+    - fromStack: "Django templates and static assets"
+      fromStackVersion: "Existing application versions"
+      toStack: "Next.js with TypeScript"
+      toStackVersion: "Existing frontend versions"
+  grouping_needed: false
+  deep_planning: undecided
+
+progress_sync:
+  run_id: c517a57c-5a3b-4b4a-86aa-1b9a19ad9140
+  grouping_mode: none
+  execution_mode: pending
+  plan_start_time: "2026-11-11T12:28:30Z"
+  plan_completed_time: null
+  execution_start_time: null
+  execution_completed_time: null
+  validation_start_time: null
+  validation_completed_time: null
+  total_phases: null
+  completed_phases: 0
+  total_modules: 8
+  completed_modules: 0
+  total_tasks: null
+  completed_tasks: 0
+  total_commits: 0
+  build_verified: false
+  test_verified: false

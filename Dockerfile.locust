@@ -1,0 +1,17 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /mnt/locust
+
+COPY requirements-loadtest.txt ./
+RUN pip install --no-cache-dir -r requirements-loadtest.txt \
+    && groupadd --system --gid 10001 locust \
+    && useradd --system --uid 10001 --gid locust --home-dir /mnt/locust locust
+
+COPY --chown=locust:locust locustfile.py ./
+
+USER locust
+EXPOSE 5557 5558 5559 8089
+ENTRYPOINT ["locust"]

@@ -1,0 +1,33 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: django
+    metrics_path: /metrics/
+    static_configs:
+      - targets: ["backend:8000"]
+
+  - job_name: haproxy
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["haproxy:8404"]
+
+  - job_name: cadvisor
+    scrape_interval: 15s
+    dockerswarm_sd_configs:
+      - host: tcp://docker-socket-proxy:2375
+        role: tasks
+        refresh_interval: 30s
+    relabel_configs:
+      - source_labels: [__meta_dockerswarm_service_name]
+        regex: ".+_cadvisor"
+        action: keep
+      - source_labels: [__meta_dockerswarm_task_desired_state]
+        regex: running
+        action: keep
+      - source_labels: [__meta_dockerswarm_task_port_target_port]
+        regex: "8080"
+        action: keep
+      - source_labels: [__meta_dockerswarm_node_address]
+        target_label: swarm_node

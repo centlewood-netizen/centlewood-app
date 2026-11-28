@@ -1,0 +1,102 @@
+name: centlewood-locust
+
+x-locust-environment: &locust-environment
+  LOCUST_ALLOWED_HOSTS: ${LOCUST_ALLOWED_HOSTS:?Set an exact staging hostname}
+  LOCUST_AUTHORIZED_TARGET: ${LOCUST_AUTHORIZED_TARGET:?Confirm authorization in .env.locust}
+  LOCUST_ENABLE_WRITES: ${LOCUST_ENABLE_WRITES:-0}
+
+services:
+  locust-master:
+    build:
+      context: .
+      dockerfile: Dockerfile.locust
+    image: centlewood-locust:2.47.0
+    command:
+      - --master
+      - --master-bind-host
+      - 0.0.0.0
+      - --master-bind-port
+      - "5557"
+      - --web-host
+      - 0.0.0.0
+      - --web-port
+      - "8089"
+      - --expect-workers
+      - ${LOCUST_EXPECTED_WORKERS:-4}
+      - --expect-workers-max-wait
+      - ${LOCUST_WORKER_WAIT_SECONDS:-300}
+      - --host
+      - ${LOCUST_TARGET_URL:?Set the authorized staging URL}
+      - -f
+      - /mnt/locust/locustfile.py
+    environment:
+      <<: *locust-environment
+      LOCUST_ROLE: master
+      LOCUST_USERS_CSV: /run/secrets/locust_users
+      LOCUST_EXPECTED_WORKERS: ${LOCUST_EXPECTED_WORKERS:-4}
+      LOCUST_ACCOUNT_BROKER_PORT: "5559"
+    secrets:
+      - locust_users
+    ports:
+      - "${LOCUST_UI_BIND_IP:-127.0.0.1}:8089:8089"
+      - "${LOCUST_MASTER_BIND_IP:-127.0.0.1}:5557:5557"
+      - "${LOCUST_MASTER_BIND_IP:-127.0.0.1}:5558:5558"
+      - "${LOCUST_MASTER_BIND_IP:-127.0.0.1}:5559:5559"
+    expose:
+      - "5559"
+    networks:
+      - locust-control
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8089/', timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
+  locust-worker:
+    image: centlewood-locust:2.47.0
+    build:
+      context: .
+      dockerfile: Dockerfile.locust
+    command:
+      - --worker
+      - --master-host
+      - ${LOCUST_MASTER_HOST:-locust-master}
+      - --master-port
+      - "5557"
+      - -f
+      - /mnt/locust/locustfile.py
+    environment:
+      <<: *locust-environment
+      LOCUST_ROLE: worker
+      LOCUST_ACCOUNT_BROKER_HOST: ${LOCUST_MASTER_HOST:-locust-master}
+      LOCUST_ACCOUNT_BROKER_PORT: "5559"
+    networks:
+      - locust-control
+    deploy:
+      replicas: ${LOCUST_WORKERS:-4}
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+        reservations:
+          cpus: "0.5"
+          memory: 256M
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+    restart: unless-stopped
+
+networks:
+  locust-control:
+    driver: bridge
+
+secrets:
+  locust_users:
+    file: ${LOCUST_USERS_FILE:?Set LOCUST_USERS_FILE to a dedicated test-account CSV}

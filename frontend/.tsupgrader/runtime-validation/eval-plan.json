@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-11-17T18:00:00Z",
+  "generatedOnPlatform": "win32",
+  "projectType": "webapp",
+  "setup": [],
+  "assertions": [
+    {
+      "name": "next-build",
+      "kind": "process",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 300
+    },
+    {
+      "name": "tests-pass",
+      "kind": "process",
+      "command": "node",
+      "args": [
+        "--test",
+        ".tsupgrader/runtime-validation/django-api-tests.test.cjs"
+      ],
+      "verificationMethod": "test-results",
+      "expected": "0",
+      "timeoutSeconds": 300
+    },
+    {
+      "name": "admin-route-serves-next",
+      "kind": "http-probe",
+      "startCommand": "npm",
+      "startArgs": [
+        "run",
+        "dev:next"
+      ],
+      "cwd": "C:\\Users\\akima\\OneDrive\\Documents(1)\\centlewood\\frontend",
+      "url": "http://localhost:3000/fr/admin/films/film/add/",
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 120
+    }
+  ]
+}

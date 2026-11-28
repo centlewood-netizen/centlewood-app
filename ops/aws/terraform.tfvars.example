@@ -1,0 +1,8 @@
+aws_region                = "eu-west-1"
+media_bucket_name          = "replace-with-a-globally-unique-bucket-name"
+application_origin         = "https://app.example.com"
+cloudfront_public_key_pem  = <<-PEM
+-----BEGIN PUBLIC KEY-----
+replace-with-the-public-cloudfront-signing-key
+-----END PUBLIC KEY-----
+PEM

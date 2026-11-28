@@ -1,0 +1,553 @@
+{
+  "schema": "clarification-questions/v1",
+  "generated_at": "2026-11-11T12:31:00Z",
+  "user_input": "Execute the user's requested full migration of remaining Django-rendered UI/assets into the existing Next.js TypeScript frontend in this workspace. The project is Django + Next.js (not Vite React); preserve locale prefixes /fr|en|sw|rn/. User said: ‘migre tous les fichier html et css et js vers dans le front end react’. Prior context explicitly enumerated remaining screens: films/trailers (films_list, film_detail, film_player, ajouter_film, ajouter_trailer, trailer_player, trailers_list), user/auth (login/register/signup/logout_confirm/profile/edit_profile/change_password/user_list), trends/watch-list/continue-watching/news, home/dashboard/dashboard_apps, pages/about/contact/help/conditions/confidentialite/cartes cadeaux/presse/etc.; final cleanup remove Django app templates and frontend static CSS/JS, keep only Django native /admin/ if required and move custom analytics_dashboard/activity_logs to Next.js. Series catalog/detail/player are already migrated. Preserve native Django admin (/admin/) and do not rewrite its built-in templates. Migrate custom UI templates under centlewood/templates/admin only if custom dashboards/activity logs are in scope. Use existing conventions, localized Next.js app routes/components/messages, API JSON endpoints/serializers, and Nginx routing; no HTML rendering for user-facing Django routes. Ensure forms/auth continue working through existing API/JWT or API session mechanisms. First inventory exact templates, CSS/JS, views/routes and existing frontend/API coverage, then implement the remaining migration fully rather than returning only a plan. Remove templates/assets only after replacements and redirects/API paths are verified. Add/update directly related tests. Run frontend production build, Django check, and targeted relevant tests; clearly report any environment-limited tests. Respect dirty worktree changes. Bound scope to this migration; no unrelated fixes. Classification: brownfield rewrite of UI rendering stack, existing target Next.js TypeScript app, in-place migration, medium complexity, grouping_needed=false. Project facts: existing Django Python backend, existing Next.js TypeScript frontend, Django apps and frontend dirs present, user-facing UI in scope, preserve locale prefixes /fr|en|sw|rn/, native Django /admin/ only. Feasibility is feasible: supported framework pattern; preserve existing backend/auth APIs. Follow the skill exactly, including clarification tools if required. Do not analyze source files or implement changes. Return only the skill decision token plus concise status.",
+  "title": "Django UI to Existing Next.js Frontend",
+  "assessment_snapshot": {
+    "intro": "The request is an in-place migration of remaining user-facing Django-rendered UI and assets into the existing Next.js TypeScript frontend, with the Django backend retained:",
+    "bullets": [
+      "Existing target: Next.js with TypeScript; target framework version and component library are not specified.",
+      "Preserve localized route prefixes /fr|en|sw|rn/, existing API/JWT or API-session behavior, and native Django /admin/.",
+      "User-facing scope includes film/trailer, auth/profile, trends/watch-list/news, dashboard, and informational pages; series pages are already migrated.",
+      "No screenshots, design-token source, or explicit API compatibility/data strategy were provided.",
+      "User requests an in-place change, directly related tests, frontend production build, Django check, and targeted tests."
+    ]
+  },
+  "proposed_outcome": "Move all remaining user-facing Django UI rendering and its CSS/JS into the existing localized Next.js TypeScript application, preserve existing backend APIs and authentication behavior plus Django's native admin, and verify route, asset, and test coverage before cleanup.",
+  "scope": [
+    "frontend",
+    "backend",
+    "generic"
+  ],
+  "status": "awaiting_answers",
+  "questions": [
+    {
+      "id": "F1",
+      "kit": "frontend",
+      "field": "target.framework",
+      "title": "Target Frontend Version",
+      "question": "Confirm the target frontend framework and major version. Should the migration retain the existing Next.js installation as-is? If possible, specify its major version.",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "Next.js (existing installed version; preserve)",
+      "default": null,
+      "prefilled": true,
+      "prefilled_value": "Next.js (existing installation; major version not stated)",
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Next.js (existing installed version; preserve)",
+          "label": "Next.js (existing installed version; preserve)"
+        },
+        {
+          "value": "Next.js 15",
+          "label": "Next.js 15"
+        },
+        {
+          "value": "Other framework/version",
+          "label": "Other framework/version"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F2",
+      "kit": "frontend",
+      "field": "target.component_library",
+      "title": "Component Library",
+      "question": "Which component/UI library should the migrated screens use? The request says to use existing conventions but does not name a library.",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "Preserve existing frontend component/UI library",
+      "default": null,
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Preserve existing frontend component/UI library",
+          "label": "Preserve existing frontend component/UI library"
+        },
+        {
+          "value": "shadcn/ui",
+          "label": "shadcn/ui"
+        },
+        {
+          "value": "MUI v5",
+          "label": "Material UI v5"
+        },
+        {
+          "value": "No component library",
+          "label": "No component library"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F3",
+      "kit": "frontend",
+      "field": "visual.screenshots",
+      "title": "Current UI Screenshots",
+      "question": "Provide paths to screenshots/screen recordings of the current UI or a staging/production URL, if available. These help preserve the existing screens and edge states.",
+      "importance": "required",
+      "impact": 5,
+      "recommended": null,
+      "default": null,
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "type": "text",
+      "options": []
+    },
+    {
+      "id": "F4",
+      "kit": "frontend",
+      "field": "visual.design_system",
+      "title": "Design System",
+      "question": "Identify the design system/token source to follow (for example, a Figma/Storybook URL or token file), or confirm that the migrated UI should match the existing UI using its CSS custom properties.",
+      "importance": "required",
+      "impact": 4,
+      "recommended": null,
+      "default": "match existing pixel-by-pixel using extracted CSS custom properties",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "type": "text",
+      "options": []
+    },
+    {
+      "id": "F5",
+      "kit": "frontend",
+      "field": "compliance.accessibility",
+      "title": "Accessibility Standard",
+      "question": "Which accessibility standard should the migrated UI target?",
+      "importance": "recommended",
+      "impact": 3,
+      "recommended": "WCAG 2.1 AA",
+      "default": "WCAG 2.1 AA",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "WCAG 2.1 AA",
+          "label": "WCAG 2.1 AA"
+        },
+        {
+          "value": "WCAG 2.2 AA",
+          "label": "WCAG 2.2 AA"
+        },
+        {
+          "value": "Section 508",
+          "label": "Section 508"
+        },
+        {
+          "value": "None / not required",
+          "label": "None / not required"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F6",
+      "kit": "frontend",
+      "field": "compatibility.browsers",
+      "title": "Browser Targets",
+      "question": "Which browser/runtime compatibility targets should be supported?",
+      "importance": "recommended",
+      "impact": 2,
+      "recommended": "modern evergreen (Chrome, Firefox, Safari, Edge — latest 2 major versions)",
+      "default": "modern evergreen (Chrome, Firefox, Safari, Edge — latest 2 major versions)",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "modern evergreen (Chrome, Firefox, Safari, Edge — latest 2 major versions)",
+          "label": "Modern evergreen browsers (latest 2 major versions)"
+        },
+        {
+          "value": "Other browser targets",
+          "label": "Other browser targets"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F7",
+      "kit": "frontend",
+      "field": "responsive.breakpoints",
+      "title": "Responsive Strategy",
+      "question": "What responsive/breakpoint strategy should the migrated screens follow?",
+      "importance": "recommended",
+      "impact": 3,
+      "recommended": "mobile-first using existing breakpoints detected from codebase",
+      "default": "mobile-first using existing breakpoints detected from codebase",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "mobile-first using existing breakpoints detected from codebase",
+          "label": "Mobile-first using existing breakpoints"
+        },
+        {
+          "value": "match current layout exactly",
+          "label": "Match the current layout exactly"
+        },
+        {
+          "value": "Other responsive strategy",
+          "label": "Other responsive strategy"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F8",
+      "kit": "frontend",
+      "field": "i18n.locales",
+      "title": "Locales in Scope",
+      "question": "Confirm the locales that must remain supported.",
+      "importance": "optional",
+      "impact": 3,
+      "recommended": null,
+      "default": "preserve current locales; keep existing i18n library if present",
+      "prefilled": true,
+      "prefilled_value": "Preserve locale prefixes /fr|en|sw|rn/.",
+      "answer": null,
+      "depends_on": null,
+      "type": "text",
+      "options": []
+    },
+    {
+      "id": "F9",
+      "kit": "frontend",
+      "field": "state_mgmt.preference",
+      "title": "State Management",
+      "question": "Should client-side state management follow the existing frontend pattern, or do you prefer another approach?",
+      "importance": "optional",
+      "impact": 2,
+      "recommended": "preserve existing pattern if identifiable; otherwise recommend minimal (component state + server-state library)",
+      "default": "preserve existing pattern if identifiable; otherwise recommend minimal (component state + server-state library)",
+      "prefilled": true,
+      "prefilled_value": "Use existing conventions.",
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "preserve existing pattern if identifiable; otherwise recommend minimal (component state + server-state library)",
+          "label": "Preserve the existing pattern; otherwise use a minimal approach"
+        },
+        {
+          "value": "server state only (React Query / SWR)",
+          "label": "Server state only (React Query / SWR)"
+        },
+        {
+          "value": "Other preference",
+          "label": "Other preference"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F10",
+      "kit": "frontend",
+      "field": "routing.preference",
+      "title": "Routing Strategy",
+      "question": "Confirm the routing strategy for the migrated frontend, including localized routes.",
+      "importance": "optional",
+      "impact": 3,
+      "recommended": "use the de-facto router for the chosen target framework",
+      "default": "use the de-facto router for the chosen target framework",
+      "prefilled": true,
+      "prefilled_value": "Use existing localized Next.js app routes.",
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Next.js App Router",
+          "label": "Next.js App Router"
+        },
+        {
+          "value": "Next.js Pages Router",
+          "label": "Next.js Pages Router"
+        },
+        {
+          "value": "use the de-facto router for the chosen target framework",
+          "label": "Use existing/framework-default routing"
+        },
+        {
+          "value": "Other routing strategy",
+          "label": "Other routing strategy"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B1",
+      "kit": "backend",
+      "field": "target.framework",
+      "title": "Backend Framework",
+      "question": "The Django backend is retained while the UI moves to Next.js. Confirm the Django version/target backend framework, or state that the current backend version should remain unchanged.",
+      "importance": "required",
+      "impact": 4,
+      "recommended": "Keep the existing Django backend/version unchanged",
+      "default": null,
+      "prefilled": true,
+      "prefilled_value": "Django backend retained; version unspecified.",
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Keep the existing Django backend/version unchanged",
+          "label": "Keep existing Django backend/version unchanged"
+        },
+        {
+          "value": "Django (specify version)",
+          "label": "Django (specify version)"
+        },
+        {
+          "value": "Other backend framework/version",
+          "label": "Other backend framework/version"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B2",
+      "kit": "backend",
+      "field": "api.contract_preservation",
+      "title": "API Contract Policy",
+      "question": "Confirm the compatibility policy for existing API endpoints, payloads, and status codes while moving user-facing UI to Next.js.",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "must preserve",
+      "default": "must preserve",
+      "prefilled": true,
+      "prefilled_value": "Preserve existing backend APIs and API/JWT or API-session authentication behavior.",
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "must preserve",
+          "label": "Must preserve"
+        },
+        {
+          "value": "can break with versioning",
+          "label": "Breaking changes allowed with versioning"
+        },
+        {
+          "value": "can break",
+          "label": "Breaking changes allowed"
+        },
+        {
+          "value": "partial: specify endpoints",
+          "label": "Partial preservation (specify endpoints)"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B3",
+      "kit": "backend",
+      "field": "data.migration_strategy",
+      "title": "Data Migration Strategy",
+      "question": "Should this UI migration leave the database/schema untouched, or is a data migration required?",
+      "importance": "required",
+      "impact": 4,
+      "recommended": "no migration",
+      "default": "TBD / assess in research phase",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "no migration",
+          "label": "No database/data migration; backend data remains unchanged"
+        },
+        {
+          "value": "in-place",
+          "label": "In-place schema migration"
+        },
+        {
+          "value": "dual-write",
+          "label": "Dual-write"
+        },
+        {
+          "value": "new schema",
+          "label": "New schema with data migration"
+        },
+        {
+          "value": "TBD / assess in research phase",
+          "label": "TBD / assess during research"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B4",
+      "kit": "backend",
+      "field": "auth.framework",
+      "title": "Authentication Mechanism",
+      "question": "Confirm the authentication mechanism to retain for forms and protected UI flows.",
+      "importance": "recommended",
+      "impact": 4,
+      "recommended": null,
+      "default": "preserve existing auth mechanism; detect from codebase",
+      "prefilled": true,
+      "prefilled_value": "Use existing API/JWT or API-session mechanisms.",
+      "answer": null,
+      "depends_on": null,
+      "type": "text",
+      "options": []
+    },
+    {
+      "id": "B5",
+      "kit": "backend",
+      "field": "nfr.sla",
+      "title": "SLA Targets",
+      "question": "What SLA/performance targets should the migration preserve?",
+      "importance": "recommended",
+      "impact": 2,
+      "recommended": null,
+      "default": "match current production baseline; no regression",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": null,
+      "depends_on": null,
+      "type": "text",
+      "options": []
+    },
+    {
+      "id": "G1",
+      "kit": "generic",
+      "field": "success.definition",
+      "title": "Definition of Done",
+      "question": "Confirm the success criteria for this migration.",
+      "importance": "required",
+      "impact": 5,
+      "recommended": null,
+      "default": "feature parity with the current system; all existing user-facing behaviors preserved",
+      "prefilled": true,
+      "prefilled_value": "Migrate the remaining user-facing Django-rendered UI/assets into the existing Next.js TypeScript frontend; preserve locale routes, authentication/API behavior, and native Django admin; verify with directly related tests and requested build/checks.",
+      "answer": null,
+      "depends_on": null,
+      "type": "text",
+      "options": []
+    },
+    {
+      "id": "G2",
+      "kit": "generic",
+      "field": "out_of_scope",
+      "title": "Out-of-Scope Boundaries",
+      "question": "Confirm which components must remain untouched. Include exclusions beyond the Django native /admin/ and already-migrated series pages if applicable.",
+      "importance": "recommended",
+      "impact": 3,
+      "recommended": null,
+      "default": "no explicit exclusions; agent will infer from project structure",
+      "prefilled": true,
+      "prefilled_value": "Preserve native Django /admin/ and its built-in templates; do not rewrite already-migrated series catalog/detail/player; no unrelated fixes.",
+      "answer": null,
+      "depends_on": null,
+      "type": "text",
+      "options": []
+    },
+    {
+      "id": "G3",
+      "kit": "generic",
+      "field": "existing_tests.posture",
+      "title": "Existing Test Policy",
+      "question": "Confirm the must-pass policy for existing tests, including any suites that may be replaced or excluded.",
+      "importance": "recommended",
+      "impact": 3,
+      "recommended": "must pass",
+      "default": "must pass",
+      "prefilled": true,
+      "prefilled_value": "Run frontend production build, Django check, and targeted relevant tests; report environment-limited tests.",
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "must pass",
+          "label": "Must pass"
+        },
+        {
+          "value": "can rewrite",
+          "label": "Existing tests may be replaced with equivalent coverage"
+        },
+        {
+          "value": "ignore",
+          "label": "Ignore outdated/broken tests and add new coverage"
+        },
+        {
+          "value": "partial: frontend production build, Django check, and targeted relevant tests",
+          "label": "Partial: run frontend production build, Django check, and targeted relevant tests"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "G4",
+      "kit": "generic",
+      "field": "target.output_location",
+      "title": "Rewrite Output Location",
+      "question": "Confirm the output location. The request describes an in-place migration into the existing frontend.",
+      "importance": "required",
+      "impact": 4,
+      "recommended": "in-place",
+      "default": "centlewood-new",
+      "prefilled": true,
+      "prefilled_value": "in-place",
+      "answer": null,
+      "depends_on": null,
+      "options": [
+        {
+          "value": "in-place",
+          "label": "In-place in the existing workspace/frontend"
+        },
+        {
+          "value": "centlewood-new",
+          "label": "New sibling directory: centlewood-new"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "G5",
+      "kit": "generic",
+      "field": "constraints.additional",
+      "title": "Additional Constraints",
+      "question": "Add or confirm any additional constraints not already captured above.",
+      "importance": "optional",
+      "impact": 2,
+      "recommended": null,
+      "default": "None beyond the decisions listed in this specification.",
+      "prefilled": true,
+      "prefilled_value": "None beyond the decisions listed in this specification.",
+      "answer": null,
+      "depends_on": null,
+      "type": "text",
+      "options": []
+    }
+  ]
+}

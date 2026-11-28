@@ -1,0 +1,123 @@
+{
+  "planHash": "84db4a0335fdb5a2d12fc73143a2e35fd589d3806f6cd51829a3d55be217d742",
+  "phase": "baseline",
+  "recordedAtUtc": "2026-11-17T16:20:40.7688515Z",
+  "retryCount": 0,
+  "resetBaseline": true,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "typescript-compiles",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "",
+        "durationMs": 16423
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E centlewood-web@1.0.0 test\r\n\u003E vitest run\r\n\r\n\r\n RUN  v5.1.0 C:/Users/akima/OneDrive/Documents(1)/centlewood/frontend\r\n\r\n\r\n Test Files  1 passed (1)\r\n      Tests  1 passed (1)\r\n   Start at  18:20:03\r\n   Duration  985ms (import 78%, transform 15%, worker 5%, tests 2%)\r\n\r\n",
+        "durationMs": 4904,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 1,
+          "testsPassed": 1,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "production-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E centlewood-web@1.0.0 build\r\n\u003E next build\r\n\r\n\u25B2 Next.js 16.4.3 (Turbopack)\r\n\u2713 Running next.config.ts took 105ms\r\n\r\n  Creating an optimized production build ...\r\n\u2713 Compiled successfully in 4.4s\r\n  Running TypeScript ...\r\n\u26A0 Your version of Next.js is affected by a known security vulnerability. This command is continuing after the upgrade reminder.\r\nReference: https://registry.npmjs.org/-/npm/v1/security/advisories/bulk\r\n  Finished TypeScript in 8.0s ...\r\n  Collecting page data using 7 workers ...\r\n  Generating static pages using 7 workers (0/25) ...\r\n  Generating static pages using 7 workers (6/25) \r\n  Generating static pages using 7 workers (12/25) \r\n  Generating static pages using 7 workers (18/25) \r\n\u2713 Generating static pages using 7 workers (25/25) in 1973ms\r\n  Finalizing page optimization ...\r\n\r\nRoute (app)\r\n\u250C \u0192 /\r\n\u251C \u0192 /_not-found\r\n\u251C \u0192 /actualite\r\n\u251C \u0192 /admin\r\n\u251C \u0192 /continue-watching\r\n\u251C \u0192 /dashboard\r\n\u251C \u0192 /dashboard/admin\r\n\u251C \u0192 /dashboard/admin/analytics\r\n\u251C \u0192 /dashboard/admin/logs\r\n\u251C \u0192 /dashboard/admin/users\r\n\u251C \u0192 /dashboard/admin/users/[id]/edit\r\n\u251C \u0192 /dashboard/trends\r\n\u251C \u0192 /films\r\n\u251C \u0192 /films/[slug]\r\n\u251C \u0192 /films/[slug]/watch\r\n\u251C \u0192 /login\r\n\u251C \u0192 /logout-confirm\r\n\u251C \u25CB /manifest.webmanifest\r\n\u251C \u0192 /my-list\r\n\u251C \u0192 /pages/[slug]\r\n\u251C \u0192 /profile\r\n\u251C \u0192 /profile/edit\r\n\u251C \u0192 /profile/password\r\n\u251C \u0192 /register\r\n\u251C \u0192 /series\r\n\u251C \u0192 /series/[id]\r\n\u251C \u0192 /series/[id]/watch\r\n\u251C \u0192 /signup\r\n\u251C \u0192 /trailers\r\n\u251C \u0192 /trends\r\n\u251C \u0192 /trends/[slug]\r\n\u251C \u0192 /trends/[slug]/watch\r\n\u2514 \u0192 /trends/[slug]/watch/[episodeId]\r\n\r\n\r\n\u0192 Proxy (Middleware)\r\n\r\n\u25CB  (Static)   prerendered as static content\r\n\u0192  (Dynamic)  server-rendered on demand\r\n\r\n",
+        "durationMs": 35345
+      },
+      {
+        "name": "production-server-serves-home",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!DOCTYPE html\u003E\u003Chtml lang=\u0022fr\u0022 translate=\u0022no\u0022\u003E\u003Chead\u003E\u003Cmeta charSet=\u0022utf-8\u0022/\u003E\u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022/\u003E\u003Clink rel=\u0022stylesheet\u0022 href=\u0022/_next/static/chunks/11qmzyubv3kc4.css\u0022 data-precedence=\u0022next\u0022/\u003E\u003Clink rel=\u0022stylesheet\u0022 href=\u0022/_next/static/chunks/01tsv9gna2twg.css\u0022 data-precedence=\u0022next\u0022/\u003E\u003Clink rel=\u0022preload\u0022 as=\u0022script\u0022 fetchPriority=\u0022low\u0022 href=\u0022/_next/static/chunks/1ckvzn7sfprko.js\u0022/\u003E\u003Cscript src=\u0022/_next/static/chunks/1-nqmp1rl8kqt.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/216iyidhmrh3u.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/1xej8bi060j53.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/turbopack-3-ry682tkyiqk.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/2r1rpch3gxg5l.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/1sm0gxyi8mshp.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/3uglpiyy95i4n.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/0mq6v8dvh9q-8.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/15g5vwwhnw0f5.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cmeta name=\u0022theme-color\u0022 content=\u0022#14231f\u0022/\u003E\u003Ctitle\u003ECENTLEWOOD \u2014 Films et s\u00E9ries\u003C/title\u003E\u003Cmeta name=\u0022description\u0022 content=\u0022Films, s\u00E9ries et bandes-annonces en streaming sur Centlewood.\u0022/\u003E\u003Clink rel=\u0022manifest\u0022 href=\u0022/manifest.webmanifest\u0022/\u003E\u003Cscript src=\u0022/_next/static/chunks/0cz1d0mv5g_q7.js\u0022 noModule=\u0022\u0022\u003E\u003C/script\u003E\u003C/head\u003E\u003Cbody\u003E\u003Cdiv hidden=\u0022\u0022\u003E\u003C!--$--\u003E\u003C!--/$--\u003E\u003C/div\u003E\u003Cdiv id=\u0022top\u0022 class=\u0022app-shell\u0022\u003E\u003Cheader class=\u0022site-navbar site-navbar-landing\u0022\u003E\u003Cdiv class=\u0022site-navbar-inner\u0022\u003E\u003Ca class=\u0022site-navbar-brand\u0022 aria-label=\u0022Centlewood\u0022 href=\u0022/fr\u0022\u003E\u003Cimg alt=\u0022\u0022 loading=\u0022lazy\u0022 width=\u002248\u0022 height=\u002248\u0022 decoding=\u0022async\u0022 data-nimg=\u00221\u0022 class=\u0022site-navbar-logo\u0022 style=\u0022color:transparent\u0022 srcSet=\u0022/_next/image?url=%2Fimages%2Fcentlewood.png\u0026amp;w=48\u0026amp;q=75 1x, /_next/image?url=%2Fimages%2Fcentlewood.png\u0026amp;w=96\u0026amp;q=75 2x\u0022 src=\u0022/_next/image?url=%2Fimages%2Fcentlewood.png\u0026amp;w=96\u0026amp;q=75\u0022/\u003E\u003Cspan\u003ECENTLEWOOD\u003C/span\u003E\u003C/a\u003E\u003Cdiv class=\u0022site-navbar-actions\u0022\u003E\u003Clabel class=\u0022navbar-locale\u0022\u003E\u003Cspan class=\u0022sr-only\u0022\u003ELangue\u003C/span\u003E\u003Cselect aria-label=\u0022Langue\u0022\u003E\u003Coption value=\u0022fr\u0022 selected=\u0022\u0022\u003EFran\u00E7ais\u003C/option\u003E\u003Coption value=\u0022en\u0022\u003EEnglish\u003C/option\u003E\u003Coption value=\u0022sw\u0022\u003EKiswahili\u003C/option\u003E\u003Coption value=\u0022rn\u0022\u003EIkirundi\u003C/option\u003E\u003C/select\u003E\u003C/label\u003E\u003Ca class=\u0022site-navbar-register\u0022 href=\u0022/fr/register?next=%2Ffr%2Ffilms%2Finkuba\u0022\u003ES\u2019inscrire\u003C/a\u003E\u003Ca class=\u0022site-navbar-login\u0022 href=\u0022/fr/login\u0022\u003ES\u2019identifier\u003C/a\u003E\u003C/div\u003E\u003C/div\u003E\u003C/header\u003E\u003Cdiv class=\u0022app-content\u0022\u003E\u003Cmain class=\u0022screen\u0022\u003E\u003Csection class=\u0022landing-hero landing-hero-public\u0022 aria-labelledby=\u0022landing-title\u0022\u003E\u003Cdiv class=\u0022landing-backdrop\u0022 aria-hidden=\u0022true\u0022\u003E\u003C/div\u003E\u003Cdiv class=\u0022landing-panel landing-panel-public\u0022\u003E\u003Ch1 id=\u0022landing-title\u0022\u003EFilms et s\u00E9ries en illimit\u00E9, et bien plus.\u003C/h1\u003E\u003Cp class=\u0022landing-price\u0022\u003EO\u00F9 que vous soyez. Annulez \u00E0 tout moment.\u003C/p\u003E\u003Cp class=\u0022lede\u0022\u003EPr\u00EAt \u00E0 regarder ? Saisissez votre adresse e-mail pour vous abonner ou r\u00E9activer votre abonnement.\u003C/p\u003E\u003Cform class=\u0022landing-signup-form\u0022\u003E\u003Cinput type=\u0022email\u0022 placeholder=\u0022Adresse e-mail\u0022 aria-label=\u0022Adresse e-mail\u0022 required=\u0022\u0022 value=\u0022\u0022/\u003E\u003Cbutton class=\u0022landing-primary\u0022 type=\u0022submit\u0022\u003ECommencer\u003C!-- --\u003E \u003Cspan aria-hidden=\u0022true\u0022\u003E\u203A\u003C/span\u003E\u003C/button\u003E\u003C/form\u003E\u003C/div\u003E\u003C/section\u003E\u003Cdiv class=\u0022catalog-layout home-catalog public-catalog-preview\u0022\u003E\u003Cp class=\u0022catalog-empty\u0022 role=\u0022status\u0022\u003EChargement\u2026\u003C/p\u003E\u003C/div\u003E\u003C/main\u003E\u003C!--$--\u003E\u003C!--/$--\u003E\u003C/div\u003E\u003Cfooter class=\u0022site-footer\u0022\u003E\u003Cdiv class=\u0022site-footer-inner\u0022\u003E\u003Ca class=\u0022site-footer-brand\u0022 href=\u0022/fr\u0022\u003ECENTLEWOOD\u003C/a\u003E\u003Cnav class=\u0022site-footer-socials\u0022 aria-label=\u0022R\u00E9seaux sociaux de CENTLEWOOD\u0022\u003E\u003Ca href=\u0022https://x.com/centlewood28292\u0022 target=\u0022_blank\u0022 rel=\u0022noopener noreferrer\u0022 aria-label=\u0022CENTLEWOOD sur X\u0022 title=\u0022X\u0022\u003E\u003Csvg viewBox=\u00220 0 24 24\u0022 aria-hidden=\u0022true\u0022 focusable=\u0022false\u0022\u003E\u003Cpath d=\u0022M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.6 22H2.4l7.3-8.4L1.8 2h6.5l4.5 6.7L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z\u0022\u003E\u003C/path\u003E\u003C/svg\u003E\u003C/a\u003E\u003Ca href=\u0022https://www.facebook.com/profile.php?id=61580016760435\u0022 target=\u0022_blank\u0022 rel=\u0022noopener noreferrer\u0022 aria-label=\u0022CENTLEWOOD sur Facebook\u0022 title=\u0022Facebook\u0022\u003E\u003Csvg viewBox=\u00220 0 24 24\u0022 aria-hidden=\u0022true\u0022 focusable=\u0022fa\n\u2026[truncated]",
+        "durationMs": 359
+      }
+    ],
+    "executions": [
+      {
+        "source": "typescript-compiles",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npx.CMD",
+        "args": [
+          "tsc",
+          "--noEmit"
+        ],
+        "cwd": "C:\\Users\\akima\\OneDrive\\Documents(1)\\centlewood\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "test"
+        ],
+        "cwd": "C:\\Users\\akima\\OneDrive\\Documents(1)\\centlewood\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "production-build",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "C:\\Users\\akima\\OneDrive\\Documents(1)\\centlewood\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "production-server-serves-home",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "start",
+          "--",
+          "--port",
+          "3100"
+        ],
+        "cwd": "C:\\Users\\akima\\OneDrive\\Documents(1)\\centlewood\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      }
+    ]
+  }
+}

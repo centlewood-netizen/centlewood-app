@@ -1,0 +1,98 @@
+{% extends "admin/base.html" %}
+{% load i18n static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'admin-dashboard.css' %}">
+  <link rel="stylesheet" href="{% static 'admin/css/centlewood-buttons.css' %}">
+{% endblock %}
+
+{% block branding %}
+  <div id="site-name">
+    <a class="cw-admin-brand" href="{% url 'admin:index' %}">
+      <img class="cw-admin-logo" src="{% static 'images/centlewood.png' %}" alt="">
+      <span>CENTLEWOOD</span>
+    </a>
+  </div>
+{% endblock %}
+
+{% block usertools %}
+  {% if has_permission %}
+    <div id="user-tools" class="cw-admin-topbar">
+      <div class="cw-admin-search" role="search">
+        <label class="visually-hidden" for="cw-admin-menu-search">{% translate "Search the administration menu" %}</label>
+        <input id="cw-admin-menu-search" type="search" aria-controls="cw-admin-navigation" placeholder="{% translate 'Search the administration menu' %}" autocomplete="off">
+      </div>
+      <div class="cw-admin-actions">
+        {% if site_url %}<a class="cw-admin-action" href="{{ site_url }}">{% translate "View site" %}</a>{% endif %}
+        {% if user.has_usable_password %}
+          <a class="cw-admin-action" href="{% url 'admin:password_change' %}">{% translate "Change password" %}</a>
+        {% endif %}
+        <span class="cw-admin-profile">
+          <span class="cw-admin-avatar" aria-hidden="true">{{ user.get_username|first|upper }}</span>
+          <span class="cw-admin-username">{{ user.get_username }}</span>
+        </span>
+        <form id="logout-form" method="post" action="{% url 'admin:logout' %}">
+          {% csrf_token %}
+          <button type="submit">{% translate "Log out" %}</button>
+        </form>
+      </div>
+    </div>
+  {% endif %}
+{% endblock %}
+
+{% block nav-sidebar %}
+  {% if has_permission %}
+    <aside class="cw-admin-sidebar" aria-label="{% translate 'Administration navigation' %}">
+      <a class="cw-brand" href="{% url 'admin:index' %}" aria-label="CENTLEWOOD - {% translate 'Administration' %}">
+        <img class="cw-admin-logo" src="{% static 'images/centlewood.png' %}" alt="">
+        <span class="cw-brand-copy">
+          <strong>CENTLEWOOD</strong>
+          <small>{% translate "Administration" %}</small>
+        </span>
+      </a>
+      <p class="cw-admin-nav-label">{% translate "Workspace" %}</p>
+      {% url 'admin:index' as admin_index_url %}
+      <nav id="cw-admin-navigation" class="cw-navigation" aria-label="{% translate 'Administration sections' %}">
+        <a class="cw-nav-link cw-dashboard-link{% if request.path == admin_index_url %} is-active{% endif %}" href="{{ admin_index_url }}"{% if request.path == admin_index_url %} aria-current="page"{% endif %}>
+          <svg class="cw-nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m3.5 10 8.5-7 8.5 7v10a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1V10Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M9 21v-7h6v7" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+          <span>{% translate "Dashboard" %}</span>
+        </a>
+        {% for app in available_apps %}
+          <section class="cw-admin-nav-group">
+            <h2 class="cw-admin-nav-heading"><span>{{ app.name }}</span></h2>
+            {% for model in app.models %}
+              {% if model.admin_url %}
+                <a class="cw-nav-link cw-admin-nav-link{% if request.path == model.admin_url %} is-active{% endif %}" href="{{ model.admin_url }}"{% if request.path == model.admin_url %} aria-current="page"{% endif %}>
+                  <span>{{ model.name }}</span>
+                  <span class="cw-nav-arrow" aria-hidden="true"></span>
+                </a>
+              {% endif %}
+            {% endfor %}
+          </section>
+        {% endfor %}
+        <p id="cw-admin-search-empty" class="cw-admin-search-empty" hidden>{% translate "No matching sections found" %}</p>
+      </nav>
+      <div class="cw-sidebar-footer">
+        <span class="cw-status-dot" aria-hidden="true"></span>
+        <span>{% translate "Administration active" %}</span>
+      </div>
+    </aside>
+  {% endif %}
+{% endblock %}
+
+{% block extrahead %}
+  {{ block.super }}
+  <script>
+    document.documentElement.dataset.adminTheme =
+      localStorage.getItem('centlewood-admin-theme') === 'dark' ? 'dark' : 'light';
+  </script>
+  <script src="{% static 'admin/js/centlewood-admin.js' %}" defer></script>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

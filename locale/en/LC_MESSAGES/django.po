@@ -1,0 +1,392 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: CENTLEWOOD 1.0\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Accueil"
+msgstr "Home"
+
+msgid "Films"
+msgstr "Films"
+
+msgid "Séries"
+msgstr "Series"
+
+msgid "Tendances"
+msgstr "Trending"
+
+msgid "Trailers"
+msgstr "Trailers"
+
+msgid "Actualité"
+msgstr "News"
+
+msgid "Ma liste"
+msgstr "My list"
+
+msgid "Titres, personnes, genres"
+msgstr "Titles, people, genres"
+
+msgid "Recherche"
+msgstr "Search"
+
+msgid "Déconnexion"
+msgstr "Log out"
+
+msgid "Se connecter"
+msgstr "Sign in"
+
+msgid "S'inscrire"
+msgstr "Sign up"
+
+msgid "Langue"
+msgstr "Language"
+
+msgid "Audio et sous-titres"
+msgstr "Audio and subtitles"
+
+msgid "Description de l'entreprise"
+msgstr "About the company"
+
+msgid "Presse"
+msgstr "Press"
+
+msgid "Aide"
+msgstr "Help"
+
+msgid "Confidentialité"
+msgstr "Privacy"
+
+msgid "Cartes cadeaux"
+msgstr "Gift cards"
+
+msgid "Nous contacter"
+msgstr "Contact us"
+
+msgid "Conditions d'utilisation"
+msgstr "Terms of use"
+
+msgid "BIENVENUE"
+msgstr "WELCOME"
+
+msgid "Bonjour, "
+msgstr "Hello, "
+
+msgid "Continuer à regarder"
+msgstr "Continue watching"
+
+msgid "Découvrir"
+msgstr "Discover"
+
+msgid "Navigation de bas de page"
+msgstr "Footer navigation"
+
+msgid "Votre espace"
+msgstr "Your space"
+
+msgid "Assistance"
+msgstr "Help"
+
+msgid "À propos"
+msgstr "About"
+
+msgid "Bandes-annonces"
+msgstr "Trailers"
+
+msgid "Mon profil"
+msgstr "My profile"
+
+msgid "Créer un compte"
+msgstr "Create an account"
+
+msgid "Explorez des films et des séries, découvrez les tendances et les bandes-annonces, puis retrouvez vos contenus favoris dans votre liste personnelle."
+msgstr "Explore films and series, discover trending content and trailers, then find your favorites in your personal list."
+
+msgid "Réseaux sociaux"
+msgstr "Social media"
+
+msgid "Retour en haut"
+msgstr "Back to top"
+
+msgid "Consultez les réponses aux questions fréquentes, obtenez des conseils de lecture et trouvez les informations utiles pour votre compte."
+msgstr "Find answers to frequently asked questions, viewing tips, and useful information about your account."
+
+msgid "FAQ et centre d'aide"
+msgstr "FAQ & Help Center"
+
+msgid "CENTLEWOOD est une plateforme dédiée aux films et aux séries. Explorez le catalogue, découvrez les tendances et retrouvez des informations sur notre service."
+msgstr "CENTLEWOOD is a platform for films and series. Explore the catalog, discover trending content, and learn more about our service."
+
+msgid "Confidentialité et cookies"
+msgstr "Privacy & cookies"
+
+msgid "CENTLEWOOD est une plateforme dédiée aux films et aux séries. Nous facilitons la découverte de contenus et proposons un espace pour retrouver les titres qui vous intéressent."
+msgstr "CENTLEWOOD is a platform for films and series. We make it easier to discover content and provide a place to keep track of titles that interest you."
+
+msgid "Découvrir des contenus"
+msgstr "Discover content"
+
+msgid "Parcourez les films, les séries et les tendances, regardez des bandes-annonces et explorez les actualités de la plateforme."
+msgstr "Browse films, series, and trending content, watch trailers, and explore platform news."
+
+msgid "Votre espace personnel"
+msgstr "Your personal space"
+
+msgid "Connectez-vous pour gérer votre profil et retrouver les contenus que vous avez ajoutés à votre liste."
+msgstr "Sign in to manage your profile and find the content you have added to your list."
+
+msgid "Une question sur Centlewood ?"
+msgstr "Have a question about Centlewood?"
+
+msgid "Films et séries en illimité, et bien plus"
+msgstr "Unlimited films and series, and more"
+
+msgid "À partir de 2,99 $US. Annulable à tout moment."
+msgstr "Starting at US$2.99. Cancel anytime."
+
+msgid "Votre compte a été créé et vous êtes connecté."
+msgstr "Your account has been created and you are signed in."
+
+msgid "Veuillez remplir tous les champs."
+msgstr "Please fill in all fields."
+
+msgid "Connexion réussie, bienvenue %(username)s"
+msgstr "Signed in successfully, welcome %(username)s"
+
+msgid "Votre compte est désactivé."
+msgstr "Your account is disabled."
+
+msgid "Mot de passe incorrect."
+msgstr "Incorrect password."
+
+msgid "Nom d'utilisateur ou email incorrect."
+msgstr "Incorrect username or email."
+
+msgid "Vous avez été déconnecté avec succès."
+msgstr "You have been signed out successfully."
+
+msgid "Votre profil a été mis à jour avec succès."
+msgstr "Your profile has been updated successfully."
+
+msgid "Erreur lors de la mise à jour : %(error)s"
+msgstr "Error while updating: %(error)s"
+
+msgid "Le mot de passe actuel est incorrect."
+msgstr "The current password is incorrect."
+
+msgid "Les nouveaux mots de passe ne correspondent pas."
+msgstr "The new passwords do not match."
+
+msgid "Le mot de passe doit contenir au moins 8 caractères."
+msgstr "The password must contain at least 8 characters."
+
+msgid "Vous n'avez pas la permission d'accéder à cette page."
+msgstr "You do not have permission to access this page."
+
+msgid "Vous n'avez pas la permission de voir ce profil."
+msgstr "You do not have permission to view this profile."
+
+msgid "Utilisateur non trouvé."
+msgstr "User not found."
+
+msgid "Cet email est déjà utilisé par un autre utilisateur."
+msgstr "This email is already in use by another user."
+
+msgid "Utilisateur %(username)s mis à jour avec succès."
+msgstr "User %(username)s was updated successfully."
+
+msgid "Erreur lors de la mise à jour: %(error)s"
+msgstr "Error while updating: %(error)s"
+
+msgid "Accès interdit. Cet espace est réservé au superutilisateur."
+msgstr "Access denied. This area is reserved for superusers."
+
+msgid "Accès refusé. Vous n'avez pas les autorisations nécessaires pour accéder à cet espace."
+msgstr "Access denied. You do not have permission to access this area."
+
+msgid "Votre adresse email"
+msgstr "Your email address"
+
+msgid "Numéro de téléphone"
+msgstr "Phone number"
+
+msgid "Votre adresse"
+msgstr "Your address"
+
+msgid "Nom d'utilisateur"
+msgstr "Username"
+
+msgid "Mot de passe"
+msgstr "Password"
+
+msgid "Confirmation du mot de passe"
+msgstr "Confirm password"
+
+msgid "Un utilisateur avec cet email existe déjà."
+msgstr "A user with this email already exists."
+
+msgid "Un utilisateur avec ce nom d'utilisateur existe déjà."
+msgstr "A user with this username already exists."
+
+msgid "J'accepte les Conditions d'utilisation"
+msgstr "I accept the Terms of Use"
+
+msgid "Vous devez accepter les conditions d'utilisation pour créer un compte."
+msgstr "You must accept the terms of use to create an account."
+
+msgid "Brouillon"
+msgstr "Draft"
+
+msgid "Publié"
+msgstr "Published"
+
+msgid "Programmé"
+msgstr "Scheduled"
+
+msgid "Archivé"
+msgstr "Archived"
+
+msgid "Série"
+msgstr "Series"
+
+msgid "Mini-série"
+msgstr "Miniseries"
+
+msgid "Anime"
+msgstr "Anime"
+
+msgid "Documentaire"
+msgstr "Documentary"
+
+msgid "Court-métrage"
+msgstr "Short film"
+
+msgid "Liste des Films"
+msgstr "Film list"
+
+msgid "Découvrez notre catalogue de films."
+msgstr "Explore our film catalog."
+
+msgid "Rechercher un film..."
+msgstr "Search for a film..."
+
+msgid "Toutes catégories"
+msgstr "All categories"
+
+msgid "Nouveautés"
+msgstr "New releases"
+
+msgid "Centlewood - Films et séries en illimité"
+msgstr "Centlewood - Unlimited films and series"
+
+msgid "WELCOME"
+msgstr "WELCOME"
+
+msgid "Admin dashboard"
+msgstr "Admin dashboard"
+
+msgid "Admin"
+msgstr "Admin"
+
+msgid "Dashboard Admin"
+msgstr "Admin dashboard"
+
+msgid "Adresse e-mail"
+msgstr "Email address"
+
+msgid "Commencer"
+msgstr "Get started"
+
+msgid "Bonjour, centlewood!"
+msgstr "Hello, centlewood!"
+
+msgid "Prêt à regarder Centlewood ? Saisissez votre adresse e-mail pour vous abonner ou réactiver votre abonnement."
+msgstr "Ready to watch Centlewood? Enter your email address to subscribe or restart your membership."
+
+msgid "Explorer les films"
+msgstr "Discover"
+
+msgid "Aucune nouveauté disponible pour le moment."
+msgstr "No new releases are available right now."
+
+msgid "Films tendances du moment"
+msgstr "Trending films"
+
+msgid "Séries tendances"
+msgstr "Trending series"
+
+msgid "Trailers récents"
+msgstr "Recent trailers"
+
+msgid "Film"
+msgstr "Film"
+
+msgid "Regarder"
+msgstr "Watch"
+
+msgid "Aucun film tendance pour le moment. Inscrivez-vous pour découvrir notre catalogue !"
+msgstr "No trending films right now. Sign up to explore our catalog!"
+
+msgid "Aucune série tendance pour le moment."
+msgstr "No trending series right now."
+
+msgid "Aucun trailer récent."
+msgstr "No recent trailers."
+
+msgid "🎬 Tous"
+msgstr "🎬 All"
+
+msgid "💥 Action"
+msgstr "💥 Action"
+
+msgid "😂 Comédie"
+msgstr "😂 Comedy"
+
+msgid "🎭 Drame"
+msgstr "🎭 Drama"
+
+msgid "🚀 Science-fiction"
+msgstr "🚀 Science fiction"
+
+msgid "👻 Horreur"
+msgstr "👻 Horror"
+
+msgid "💖 Romance"
+msgstr "💖 Romance"
+
+msgid "🕵️ Thriller"
+msgstr "🕵️ Thriller"
+
+msgid "Résultats pour « %(search_query)s »"
+msgstr "Results for “%(search_query)s”"
+
+msgid "dans"
+msgstr "in"
+
+msgid "Général"
+msgstr "General"
+
+msgid "Aucun film disponible"
+msgstr "No films available"
+
+msgid "Revenez bientôt pour découvrir nos films !"
+msgstr "Come back soon to discover our films!"
+
+msgid "ajouté à votre liste"
+msgstr "added to your list"
+
+msgid "retiré de votre liste"
+msgstr "removed from your list"
+
+msgid "Erreur"
+msgstr "Error"
+
+msgid "impossible d'ajouter"
+msgstr "could not add"
+
+msgid "Erreur réseau"
+msgstr "Network error"

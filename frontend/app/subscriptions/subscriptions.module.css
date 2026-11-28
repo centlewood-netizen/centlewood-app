@@ -1,0 +1,87 @@
+.page {
+  min-height: calc(100vh - 136px);
+  padding: 42px clamp(18px, 5vw, 72px) 64px;
+  color: #f5f5f5;
+  background: radial-gradient(ellipse at 50% 0%, #151515 0, #080808 62%);
+}
+
+.container { width: min(100%, 768px); margin: 0 auto; }
+.heading { margin: 0 auto 50px; text-align: center; }
+.heading h1 { margin: 0; font-size: clamp(27px, 3vw, 34px); line-height: 1.2; font-weight: 800; letter-spacing: -.025em; }
+.heading h1 span { color: #df001b; }
+.heading p { margin: 8px 0 0; color: #aaa; font-size: 17px; }
+
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 25px; }
+.card {
+  position: relative;
+  display: flex;
+  min-height: 313px;
+  flex-direction: column;
+  padding: 15px 24px 16px;
+  border: 1px solid #292929;
+  border-radius: 19px;
+  background: linear-gradient(145deg, #0c0c0c, #101010);
+}
+.featured { border: 2px solid #f4ca00; padding: 14px 23px 15px; }
+.badge { position: absolute; top: -19px; left: 50%; transform: translateX(-50%); width: 248px; padding: 7px 12px; border-radius: 999px; background: #f4ca00; color: #111; text-align: center; font-size: 14px; line-height: 1.2; font-weight: 900; white-space: nowrap; }
+.card h2 { margin: 0; color: #ffd21a; text-align: center; font-size: 19px; line-height: 1.45; font-weight: 800; }
+.price { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin: 5px 0 0; white-space: nowrap; }
+.price strong { font-size: 39px; line-height: 1.2; letter-spacing: -.03em; }
+.price span { color: #d4d4d4; font-size: 19px; }
+.bif { margin: 1px 0 12px; color: #ffd21a; text-align: center; font-size: 17px; font-weight: 800; }
+.features { display: grid; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; color: #ddd; font-size: 13px; }
+.features li { display: flex; align-items: center; gap: 9px; min-height: 21px; }
+.features li::before { display: inline-grid; width: 19px; height: 19px; flex: 0 0 19px; place-items: center; border-radius: 50%; background: #ffd21a; color: #111; content: '✓'; font-size: 13px; font-weight: 900; }
+.choose { width: 100%; min-height: 43px; margin-top: auto; border: 0; border-radius: 9px; background: linear-gradient(100deg, #df001b, #d9001b); color: #fff; cursor: pointer; font-size: 16px; font-weight: 800; transition: filter 150ms ease, transform 150ms ease; }
+.choose:hover:not(:disabled) { filter: brightness(1.16); transform: translateY(-1px); }
+.choose:disabled { cursor: wait; opacity: .75; }
+.message { margin: -28px 0 24px; color: #ffb5b5; text-align: center; }
+.accountLink { margin: 28px 0 0; color: #aaa; text-align: center; font-size: 13px; }
+.accountLink a { color: #ffd21a; }
+
+.paymentHeading { margin: 0 0 38px; text-align: left; }
+.paymentHeading h1 { color: #f2c62c; font-size: clamp(36px, 6vw, 60px); line-height: 1.1; letter-spacing: -.035em; }
+.paymentHeading h1 span { color: inherit; }
+.paymentHeading p { margin-top: 14px; }
+.back { margin: 0 0 24px; padding: 0; border: 0; background: transparent; color: #c9c9c9; cursor: pointer; font-size: 14px; }
+.back:hover { color: #f2c62c; }
+.paymentOptions { display: grid; gap: 20px; }
+.paymentOption { display: grid; grid-template-columns: 64px minmax(180px, 1fr) auto; align-items: center; gap: 18px; min-height: 124px; padding: 18px 22px; border: 2px solid #373737; border-radius: 28px; background: linear-gradient(110deg, #090909, #0c0c0c); cursor: pointer; transition: border-color 150ms ease, background 150ms ease; }
+.paymentOption:hover, .paymentSelected { border-color: #d8c273; }
+.paymentSelected { background: linear-gradient(110deg, #100f0b, #0c0c0c); }
+.paymentOption input { width: 42px; height: 42px; margin: 0; accent-color: #ead487; cursor: pointer; }
+.paymentName { color: #f5f5f5; font-size: clamp(24px, 4vw, 42px); line-height: 1.1; }
+.paymentLogos { display: flex; justify-content: flex-end; align-items: center; gap: clamp(12px, 3vw, 38px); min-width: 0; }
+.visa, .mastercard, .amex { display: grid; width: clamp(90px, 12vw, 148px); height: 70px; place-items: center; border-radius: 10px; background: #fff; font-size: clamp(19px, 2.7vw, 32px); font-style: italic; font-weight: 900; }
+.visa { color: #183d80; }
+.mastercard { position: relative; display: flex; justify-content: center; overflow: hidden; }
+.mastercard i { width: 46px; height: 46px; border-radius: 50%; background: #e31837; }
+.mastercard i + i { margin-left: -15px; background: #f5a623; mix-blend-mode: multiply; }
+.amex { background: #1675b9; color: white; font-size: clamp(16px, 2.4vw, 27px); }
+.logos_paypal { color: #0875bd; font-size: clamp(25px, 3.4vw, 42px); font-style: italic; font-weight: 900; }
+.logos_lumicash { color: #9c65e8; font-size: clamp(25px, 4vw, 48px); font-weight: 900; letter-spacing: -.04em; }
+.logos_flutterwave { color: #f2f2f2; font-size: clamp(20px, 3vw, 36px); font-weight: 600; }
+.paymentNotice { margin: 2px 4px; color: #aaa; font-size: 13px; line-height: 1.6; }
+.continue { min-height: 48px; margin-top: 24px; padding: 0 24px; border: 0; border-radius: 9px; background: #d9001b; color: #fff; cursor: pointer; font-size: 16px; font-weight: 800; }
+.continue:hover { filter: brightness(1.15); }
+.continue:disabled { cursor: wait; opacity: .7; }
+.resultCard { width: min(100%, 760px); margin: 10vh auto 0; padding: clamp(24px, 5vw, 56px); border: 1px solid #333; border-radius: 22px; background: linear-gradient(145deg, #0c0c0c, #101010); text-align: center; }
+.resultCard h1 { margin: 12px 0 0; color: #f2f2f2; font-size: clamp(22px, 4vw, 36px); }
+.resultSuccess, .resultError, .resultWaiting { margin: 0; color: #f2c62c; font-size: 18px; font-weight: 800; }
+.resultError { color: #f05050; }
+.resultActions { display: flex; justify-content: center; margin-top: 28px; }
+.resultActions a { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+
+@media (max-width: 620px) {
+  .page { padding-top: 34px; }
+  .heading { margin-bottom: 38px; }
+  .grid { grid-template-columns: 1fr; gap: 30px; max-width: 390px; margin: 0 auto; }
+  .card { min-height: 300px; }
+  .paymentOption { grid-template-columns: 42px minmax(0, 1fr); gap: 12px; min-height: 112px; padding: 16px; border-radius: 20px; }
+  .paymentOption input { width: 32px; height: 32px; }
+  .paymentName { font-size: 25px; }
+  .paymentLogos { grid-column: 2; justify-content: flex-start; gap: 10px; }
+  .visa, .mastercard, .amex { width: 78px; height: 45px; border-radius: 6px; font-size: 18px; }
+  .mastercard i { width: 31px; height: 31px; }
+  .logos_paypal, .logos_lumicash, .logos_flutterwave { font-size: 25px; }
+}

@@ -1,0 +1,392 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: CENTLEWOOD 1.0\n"
+"Language: sw\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Accueil"
+msgstr "Mwanzo"
+
+msgid "Films"
+msgstr "Filamu"
+
+msgid "Séries"
+msgstr "Mfululizo"
+
+msgid "Tendances"
+msgstr "Zinazovuma"
+
+msgid "Trailers"
+msgstr "Vionjo"
+
+msgid "Actualité"
+msgstr "Habari"
+
+msgid "Ma liste"
+msgstr "Orodha yangu"
+
+msgid "Titres, personnes, genres"
+msgstr "Majina, watu, aina"
+
+msgid "Recherche"
+msgstr "Tafuta"
+
+msgid "Déconnexion"
+msgstr "Toka"
+
+msgid "Se connecter"
+msgstr "Ingia"
+
+msgid "S'inscrire"
+msgstr "Jisajili"
+
+msgid "Langue"
+msgstr "Lugha"
+
+msgid "Audio et sous-titres"
+msgstr "Sauti na manukuu"
+
+msgid "Description de l'entreprise"
+msgstr "Kuhusu kampuni"
+
+msgid "Presse"
+msgstr "Vyombo vya habari"
+
+msgid "Aide"
+msgstr "Msaada"
+
+msgid "Confidentialité"
+msgstr "Faragha"
+
+msgid "Cartes cadeaux"
+msgstr "Kadi za zawadi"
+
+msgid "Nous contacter"
+msgstr "Wasiliana nasi"
+
+msgid "Conditions d'utilisation"
+msgstr "Masharti ya matumizi"
+
+msgid "BIENVENUE"
+msgstr "KARIBU"
+
+msgid "Bonjour, "
+msgstr "Habari, "
+
+msgid "Continuer à regarder"
+msgstr "Endelea kutazama"
+
+msgid "Découvrir"
+msgstr "Gundua"
+
+msgid "Navigation de bas de page"
+msgstr "Urambazaji wa sehemu ya chini ya ukurasa"
+
+msgid "Votre espace"
+msgstr "Eneo lako"
+
+msgid "Assistance"
+msgstr "Usaidizi"
+
+msgid "À propos"
+msgstr "Kuhusu"
+
+msgid "Bandes-annonces"
+msgstr "Vionjo"
+
+msgid "Mon profil"
+msgstr "Wasifu wangu"
+
+msgid "Créer un compte"
+msgstr "Fungua akaunti"
+
+msgid "Explorez des films et des séries, découvrez les tendances et les bandes-annonces, puis retrouvez vos contenus favoris dans votre liste personnelle."
+msgstr "Gundua filamu na mfululizo, tazama vinavyovuma na vionjo, kisha upate maudhui unayopenda kwenye orodha yako binafsi."
+
+msgid "Réseaux sociaux"
+msgstr "Mitandao ya kijamii"
+
+msgid "Retour en haut"
+msgstr "Rudi juu"
+
+msgid "Consultez les réponses aux questions fréquentes, obtenez des conseils de lecture et trouvez les informations utiles pour votre compte."
+msgstr "Pata majibu ya maswali yanayoulizwa mara kwa mara, vidokezo vya kutazama na maelezo muhimu kuhusu akaunti yako."
+
+msgid "FAQ et centre d'aide"
+msgstr "Maswali yanayoulizwa mara kwa mara na kituo cha usaidizi"
+
+msgid "CENTLEWOOD est une plateforme dédiée aux films et aux séries. Explorez le catalogue, découvrez les tendances et retrouvez des informations sur notre service."
+msgstr "CENTLEWOOD ni jukwaa la filamu na mfululizo. Chunguza katalogi, gundua vinavyovuma na upate maelezo zaidi kuhusu huduma yetu."
+
+msgid "Confidentialité et cookies"
+msgstr "Faragha na vidakuzi"
+
+msgid "CENTLEWOOD est une plateforme dédiée aux films et aux séries. Nous facilitons la découverte de contenus et proposons un espace pour retrouver les titres qui vous intéressent."
+msgstr "CENTLEWOOD ni jukwaa la filamu na mfululizo. Tunarahisisha ugunduzi wa maudhui na kutoa nafasi ya kufuatilia mada zinazokuvutia."
+
+msgid "Découvrir des contenus"
+msgstr "Gundua maudhui"
+
+msgid "Parcourez les films, les séries et les tendances, regardez des bandes-annonces et explorez les actualités de la plateforme."
+msgstr "Vinjari filamu, mfululizo na vinavyovuma, tazama vionjo na soma habari za jukwaa."
+
+msgid "Votre espace personnel"
+msgstr "Eneo lako binafsi"
+
+msgid "Connectez-vous pour gérer votre profil et retrouver les contenus que vous avez ajoutés à votre liste."
+msgstr "Ingia ili kudhibiti wasifu wako na kupata maudhui uliyoongeza kwenye orodha yako."
+
+msgid "Une question sur Centlewood ?"
+msgstr "Una swali kuhusu Centlewood?"
+
+msgid "Films et séries en illimité, et bien plus"
+msgstr "Filamu na mfululizo bila kikomo, na zaidi"
+
+msgid "À partir de 2,99 $US. Annulable à tout moment."
+msgstr "Kuanzia US$2.99. Unaweza kughairi wakati wowote."
+
+msgid "Votre compte a été créé et vous êtes connecté."
+msgstr "Akaunti yako imeundwa na umeingia."
+
+msgid "Veuillez remplir tous les champs."
+msgstr "Tafadhali jaza sehemu zote."
+
+msgid "Connexion réussie, bienvenue %(username)s"
+msgstr "Umeingia kwa mafanikio, karibu %(username)s"
+
+msgid "Votre compte est désactivé."
+msgstr "Akaunti yako imezimwa."
+
+msgid "Mot de passe incorrect."
+msgstr "Nenosiri si sahihi."
+
+msgid "Nom d'utilisateur ou email incorrect."
+msgstr "Jina la mtumiaji au barua pepe si sahihi."
+
+msgid "Vous avez été déconnecté avec succès."
+msgstr "Umetoka kwa mafanikio."
+
+msgid "Votre profil a été mis à jour avec succès."
+msgstr "Wasifu wako umesasishwa kwa mafanikio."
+
+msgid "Erreur lors de la mise à jour : %(error)s"
+msgstr "Hitilafu wakati wa kusasisha: %(error)s"
+
+msgid "Le mot de passe actuel est incorrect."
+msgstr "Nenosiri la sasa si sahihi."
+
+msgid "Les nouveaux mots de passe ne correspondent pas."
+msgstr "Manenosiri mapya hayalingani."
+
+msgid "Le mot de passe doit contenir au moins 8 caractères."
+msgstr "Nenosiri lazima liwe na angalau herufi 8."
+
+msgid "Vous n'avez pas la permission d'accéder à cette page."
+msgstr "Huna ruhusa ya kufikia ukurasa huu."
+
+msgid "Vous n'avez pas la permission de voir ce profil."
+msgstr "Huna ruhusa ya kutazama wasifu huu."
+
+msgid "Utilisateur non trouvé."
+msgstr "Mtumiaji hakupatikana."
+
+msgid "Cet email est déjà utilisé par un autre utilisateur."
+msgstr "Barua pepe hii tayari inatumiwa na mtumiaji mwingine."
+
+msgid "Utilisateur %(username)s mis à jour avec succès."
+msgstr "Mtumiaji %(username)s amesasishwa kwa mafanikio."
+
+msgid "Erreur lors de la mise à jour: %(error)s"
+msgstr "Hitilafu wakati wa kusasisha: %(error)s"
+
+msgid "Accès interdit. Cet espace est réservé au superutilisateur."
+msgstr "Ufikiaji umekataliwa. Eneo hili ni la wasimamizi wakuu pekee."
+
+msgid "Accès refusé. Vous n'avez pas les autorisations nécessaires pour accéder à cet espace."
+msgstr "Ufikiaji umekataliwa. Huna ruhusa ya kufikia eneo hili."
+
+msgid "Votre adresse email"
+msgstr "Anwani yako ya barua pepe"
+
+msgid "Numéro de téléphone"
+msgstr "Nambari ya simu"
+
+msgid "Votre adresse"
+msgstr "Anwani yako"
+
+msgid "Nom d'utilisateur"
+msgstr "Jina la mtumiaji"
+
+msgid "Mot de passe"
+msgstr "Nenosiri"
+
+msgid "Confirmation du mot de passe"
+msgstr "Thibitisha nenosiri"
+
+msgid "Un utilisateur avec cet email existe déjà."
+msgstr "Mtumiaji mwenye barua pepe hii tayari yupo."
+
+msgid "Un utilisateur avec ce nom d'utilisateur existe déjà."
+msgstr "Mtumiaji mwenye jina hili tayari yupo."
+
+msgid "J'accepte les Conditions d'utilisation"
+msgstr "Ninakubali Masharti ya Matumizi"
+
+msgid "Vous devez accepter les conditions d'utilisation pour créer un compte."
+msgstr "Lazima ukubali masharti ya matumizi ili kufungua akaunti."
+
+msgid "Brouillon"
+msgstr "Rasimu"
+
+msgid "Publié"
+msgstr "Imechapishwa"
+
+msgid "Programmé"
+msgstr "Imepangwa"
+
+msgid "Archivé"
+msgstr "Imewekwa kwenye kumbukumbu"
+
+msgid "Série"
+msgstr "Mfululizo"
+
+msgid "Mini-série"
+msgstr "Mfululizo mfupi"
+
+msgid "Anime"
+msgstr "Anime"
+
+msgid "Documentaire"
+msgstr "Filamu ya hali halisi"
+
+msgid "Court-métrage"
+msgstr "Filamu fupi"
+
+msgid "Liste des Films"
+msgstr "Orodha ya filamu"
+
+msgid "Découvrez notre catalogue de films."
+msgstr "Gundua mkusanyiko wetu wa filamu."
+
+msgid "Rechercher un film..."
+msgstr "Tafuta filamu..."
+
+msgid "Toutes catégories"
+msgstr "Aina zote"
+
+msgid "Nouveautés"
+msgstr "Filamu mpya"
+
+msgid "Centlewood - Films et séries en illimité"
+msgstr "Centlewood - Filamu na mifululizo bila kikomo"
+
+msgid "WELCOME"
+msgstr "KARIBU"
+
+msgid "Admin dashboard"
+msgstr "Dashibodi ya msimamizi"
+
+msgid "Admin"
+msgstr "Msimamizi"
+
+msgid "Dashboard Admin"
+msgstr "Dashibodi ya msimamizi"
+
+msgid "Adresse e-mail"
+msgstr "Anwani ya barua pepe"
+
+msgid "Commencer"
+msgstr "Anza"
+
+msgid "Bonjour, centlewood!"
+msgstr "Habari, Centlewood!"
+
+msgid "Prêt à regarder Centlewood ? Saisissez votre adresse e-mail pour vous abonner ou réactiver votre abonnement."
+msgstr "Je, uko tayari kutazama Centlewood? Weka anwani yako ya barua pepe ili kujisajili au kuanzisha upya uanachama wako."
+
+msgid "Explorer les films"
+msgstr "Gundua filamu"
+
+msgid "Aucune nouveauté disponible pour le moment."
+msgstr "Hakuna filamu mpya zinazopatikana kwa sasa."
+
+msgid "Films tendances du moment"
+msgstr "Filamu zinazovuma sasa"
+
+msgid "Séries tendances"
+msgstr "Mifululizo inayovuma"
+
+msgid "Trailers récents"
+msgstr "Vionjo vya hivi karibuni"
+
+msgid "Film"
+msgstr "Filamu"
+
+msgid "Regarder"
+msgstr "Tazama"
+
+msgid "Aucun film tendance pour le moment. Inscrivez-vous pour découvrir notre catalogue !"
+msgstr "Hakuna filamu zinazovuma kwa sasa. Jisajili ili ugundue orodha yetu!"
+
+msgid "Aucune série tendance pour le moment."
+msgstr "Hakuna mifululizo inayovuma kwa sasa."
+
+msgid "Aucun trailer récent."
+msgstr "Hakuna vionjo vipya."
+
+msgid "🎬 Tous"
+msgstr "🎬 Zote"
+
+msgid "💥 Action"
+msgstr "💥 Vitendo"
+
+msgid "😂 Comédie"
+msgstr "😂 Vichekesho"
+
+msgid "🎭 Drame"
+msgstr "🎭 Tamthilia"
+
+msgid "🚀 Science-fiction"
+msgstr "🚀 Sayansi ya kubuni"
+
+msgid "👻 Horreur"
+msgstr "👻 Filamu za kutisha"
+
+msgid "💖 Romance"
+msgstr "💖 Mapenzi"
+
+msgid "🕵️ Thriller"
+msgstr "🕵️ Filamu za kusisimua"
+
+msgid "Résultats pour « %(search_query)s »"
+msgstr "Matokeo ya «%(search_query)s»"
+
+msgid "dans"
+msgstr "katika"
+
+msgid "Général"
+msgstr "Jumla"
+
+msgid "Aucun film disponible"
+msgstr "Hakuna filamu zinazopatikana"
+
+msgid "Revenez bientôt pour découvrir nos films !"
+msgstr "Rudi hivi karibuni kugundua filamu zetu!"
+
+msgid "ajouté à votre liste"
+msgstr "imeongezwa kwenye orodha yako"
+
+msgid "retiré de votre liste"
+msgstr "imeondolewa kwenye orodha yako"
+
+msgid "Erreur"
+msgstr "Hitilafu"
+
+msgid "impossible d'ajouter"
+msgstr "haikuwezekana kuongeza"
+
+msgid "Erreur réseau"
+msgstr "Hitilafu ya mtandao"

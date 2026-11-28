@@ -1,0 +1,98 @@
+{
+  "planHash": "c82d83aca2f839b89f025258c1183825538ecf936110f95a2fabe9a12b89fe62",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-11-17T18:21:54.1770017Z",
+  "retryCount": 1,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "next-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E centlewood-web@1.0.0 build\r\n\u003E next build\r\n\r\n\u25B2 Next.js 16.4.6 (Turbopack)\r\n\u2713 Running next.config.ts took 37ms\r\n\r\n  Creating an optimized production build ...\r\n\u2713 Compiled successfully in 1844ms\r\n  Running TypeScript ...\r\n  Finished TypeScript in 4.4s ...\r\n  Collecting page data using 7 workers ...\r\n  Generating static pages using 7 workers (0/25) ...\r\n  Generating static pages using 7 workers (6/25) \r\n  Generating static pages using 7 workers (12/25) \r\n  Generating static pages using 7 workers (18/25) \r\n\u2713 Generating static pages using 7 workers (25/25) in 989ms\r\n  Finalizing page optimization ...\r\n\r\nRoute (app)\r\n\u250C \u0192 /\r\n\u251C \u0192 /_not-found\r\n\u251C \u0192 /actualite\r\n\u251C \u0192 /admin\r\n\u251C \u0192 /admin/[appLabel]/[modelName]/[[...action]]\r\n\u251C \u0192 /continue-watching\r\n\u251C \u0192 /dashboard\r\n\u251C \u0192 /dashboard/admin\r\n\u251C \u0192 /dashboard/admin/analytics\r\n\u251C \u0192 /dashboard/admin/logs\r\n\u251C \u0192 /dashboard/admin/users\r\n\u251C \u0192 /dashboard/admin/users/[id]/edit\r\n\u251C \u0192 /dashboard/trends\r\n\u251C \u0192 /films\r\n\u251C \u0192 /films/[slug]\r\n\u251C \u0192 /films/[slug]/watch\r\n\u251C \u0192 /login\r\n\u251C \u0192 /logout-confirm\r\n\u251C \u25CB /manifest.webmanifest\r\n\u251C \u0192 /my-list\r\n\u251C \u0192 /pages/[slug]\r\n\u251C \u0192 /profile\r\n\u251C \u0192 /profile/edit\r\n\u251C \u0192 /profile/password\r\n\u251C \u0192 /register\r\n\u251C \u0192 /series\r\n\u251C \u0192 /series/[id]\r\n\u251C \u0192 /series/[id]/watch\r\n\u251C \u0192 /signup\r\n\u251C \u0192 /trailers\r\n\u251C \u0192 /trends\r\n\u251C \u0192 /trends/[slug]\r\n\u251C \u0192 /trends/[slug]/watch\r\n\u2514 \u0192 /trends/[slug]/watch/[episodeId]\r\n\r\n\r\n\u0192 Proxy (Middleware)\r\n\r\n\u25CB  (Static)   prerendered as static content\r\n\u0192  (Dynamic)  server-rendered on demand\r\n\r\n",
+        "durationMs": 15238
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "Tests: 42 passed, 42 total\r\n\u2714 Django admin API tests pass (25433.2313ms)\r\n\u2139 tests 1\r\n\u2139 suites 0\r\n\u2139 pass 1\r\n\u2139 fail 0\r\n\u2139 cancelled 0\r\n\u2139 skipped 0\r\n\u2139 todo 0\r\n\u2139 duration_ms 25580.2611\r\n",
+        "durationMs": 25734,
+        "testResults": {
+          "testFramework": "unknown",
+          "runnerDetectedFrom": "none",
+          "testsTotal": 0,
+          "testsPassed": 0,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": true
+        }
+      },
+      {
+        "name": "admin-route-serves-next",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!DOCTYPE html\u003E\u003Chtml lang=\u0022fr\u0022 translate=\u0022no\u0022\u003E\u003Chead\u003E\u003Cmeta charSet=\u0022utf-8\u0022/\u003E\u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022/\u003E\u003Clink rel=\u0022stylesheet\u0022 href=\u0022/_next/static/chunks/app_styles_1inruc0eaxl8x.css\u0022 data-precedence=\u0022next_static/chunks/app_styles_1inruc0eaxl8x.css\u0022/\u003E\u003Clink rel=\u0022preload\u0022 as=\u0022script\u0022 fetchPriority=\u0022low\u0022 href=\u0022/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0fb9-gqu7_t97._.js\u0022/\u003E\u003Cscript src=\u0022/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/node_modules_next_dist_compiled_react-dom_0grqycjrj6mju._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/node_modules_next_dist_compiled_next-devtools_index_090k2jmam7qwg.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/node_modules_next_dist_compiled_1amofcmz--cdp._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/node_modules_next_dist_client_1165-soo5tfpf._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/node_modules_%40swc_helpers_cjs_1r9vbqwj2323d._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/_1anvha4rlo79g._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/turbopack-_11q0wbt2n0d9y._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/_1bx_mbrdfl35z._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/node_modules_next_1lklf_7rjm1r0._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/_09q6tt38rrbmw._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/app_error_tsx_01qd85jse_j4l._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/app_admin_0h3pzz3vuhha2._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Clink rel=\u0022preload\u0022 href=\u0022/_next/static/chunks/app_admin_086746yrma3bw._.css\u0022 as=\u0022style\u0022/\u003E\u003Cmeta name=\u0022theme-color\u0022 content=\u0022#14231f\u0022/\u003E\u003Ctitle\u003ECENTLEWOOD \u2014 Films et s\u00E9ries\u003C/title\u003E\u003Cmeta name=\u0022description\u0022 content=\u0022Films, s\u00E9ries et bandes-annonces en streaming sur Centlewood.\u0022/\u003E\u003Clink rel=\u0022manifest\u0022 href=\u0022/manifest.webmanifest\u0022/\u003E\u003Cscript src=\u0022/_next/static/chunks/node_modules_next_dist_build_polyfills_polyfill-nomodule.js\u0022 noModule=\u0022\u0022\u003E\u003C/script\u003E\u003C/head\u003E\u003Cbody\u003E\u003Cdiv hidden=\u0022\u0022\u003E\u003C!--$--\u003E\u003C!--/$--\u003E\u003C/div\u003E\u003Cmain class=\u0022screen\u0022\u003E\u003Cp class=\u0022catalog-empty\u0022 role=\u0022status\u0022\u003EChargement\u2026\u003C/p\u003E\u003C/main\u003E\u003Cscript id=\u0022_R_\u0022\u003Eself.__next_r=\u0022lJTrqGHfU-SbBCNdP_zkI\u0022;var __nextHmrInitialVersion=\u002226\u0022;\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0fb9-gqu7_t97._.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript\u003E(self.__next_f=self.__next_f||[]).push([0])\u003C/script\u003E\u003Cscript\u003Eself.__next_f.push([1,\u00228:\\\u0022[project]/node_modules/next/dist/next-devtools/userspace/app/segment-explorer-node.js [app-client] (ecmascript)\\\u0022\\n9:\\\u0022/_next/static/chunks/node_modules_next_1lklf_7rjm1r0._.js\\\u0022\\na:\\\u0022/_next/static/chunks/_09q6tt38rrbmw._.js\\\u0022\\nb:I[\\\u0022$8\\\u0022,[\\\u0022$9\\\u0022,\\\u0022$a\\\u0022],\\\u0022SegmentViewNode\\\u0022]\\nd:\\\u0022$Sreact.fragment\\\u0022\\n1d:\\\u0022[project]/node_modules/next/dist/client/components/layout-router.js [app-client] (ecmascript)\\\u0022\\n1e:I[\\\u0022$1d\\\u0022,[\\\u0022$9\\\u0022,\\\u0022$a\\\u0022],\\\u0022default\\\u0022]\\n20:\\\u0022[project]/node_modules/next/dist/client/components/render-from-template-context.js [app-client] (ecmascript)\\\u0022\\n21:I[\\\u0022$20\\\u0022,[\\\u0022$9\\\u0022,\\\u0022$a\\\u0022],\\\u0022default\\\u0022]\\n33:\\\u0022[project]/node_modules/next/dist/client/components/client-page.js [app-client] (ecmascript)\\\u0022\\n34:I[\\\u0022$33\\\u0022,[\\\u0022$9\\\u0022,\\\u0022$a\\\u0022],\\\u0022ClientPageRoot\\\u0022]\\n35:\\\u0022[project]/app/admin/[appLabel]/[modelName]/[[...action]]/page.tsx [app-client] (ecmascript)\\\u0022\\n36:\\\u0022/_next/static/chunks/app_admin_0h3pzz3vuhha2._.js\\\u0022\\n37:I[\\\u0022$35\\\u0022,[\\\u0022$9\\\u0022,\\\u0022$a\\\u0022,\\\u0022$36\\\u0022],\\\u0022default\\\u0022]\\n40:\\\u0022[project]/node_modules/next/dist/lib/framework/boundary-components.js [app-client] (ecmascript)\\\u0022\\n41:I[\\\u0022$40\\\u0022,[\\\u0022$9\\\u0022,\\\u0022$a\\\u0022],\\\u0022OutletBoundary\\\u0022]\\n43:\\\u0022$Sreact.suspense\\\u0022\\n\n\u2026[truncated]",
+        "durationMs": 378
+      }
+    ],
+    "executions": [
+      {
+        "source": "next-build",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "C:\\Users\\akima\\OneDrive\\Documents(1)\\centlewood\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "args": [
+          "--test",
+          ".tsupgrader/runtime-validation/django-api-tests.test.cjs"
+        ],
+        "cwd": "C:\\Users\\akima\\OneDrive\\Documents(1)\\centlewood\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "admin-route-serves-next",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "dev:next"
+        ],
+        "cwd": "C:\\Users\\akima\\OneDrive\\Documents(1)\\centlewood\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      }
+    ]
+  }
+}

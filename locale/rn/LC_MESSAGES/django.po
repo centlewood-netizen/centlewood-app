@@ -1,0 +1,392 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: CENTLEWOOD 1.0\n"
+"Language: rn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Accueil"
+msgstr "Ahabanza"
+
+msgid "Films"
+msgstr "Amafilimi"
+
+msgid "Séries"
+msgstr "Urukurikirane"
+
+msgid "Tendances"
+msgstr "Ibigezweho"
+
+msgid "Trailers"
+msgstr "Ivyerekanwa imbere"
+
+msgid "Actualité"
+msgstr "Amakuru"
+
+msgid "Ma liste"
+msgstr "Urutonde rwanje"
+
+msgid "Titres, personnes, genres"
+msgstr "Amazina, abantu, ubwoko"
+
+msgid "Recherche"
+msgstr "Rondera"
+
+msgid "Déconnexion"
+msgstr "Gusohoka"
+
+msgid "Se connecter"
+msgstr "Kwinjira"
+
+msgid "S'inscrire"
+msgstr "Kwiyandikisha"
+
+msgid "Langue"
+msgstr "Ururimi"
+
+msgid "Audio et sous-titres"
+msgstr "Amajwi n'inyandiko z'ibivugwa"
+
+msgid "Description de l'entreprise"
+msgstr "Ivyerekeye ishirahamwe"
+
+msgid "Presse"
+msgstr "Itangazamakuru"
+
+msgid "Aide"
+msgstr "Ubufasha"
+
+msgid "Confidentialité"
+msgstr "Ibanga"
+
+msgid "Cartes cadeaux"
+msgstr "Amakarata y'ingabire"
+
+msgid "Nous contacter"
+msgstr "Twandikire"
+
+msgid "Conditions d'utilisation"
+msgstr "Amategeko yo gukoresha"
+
+msgid "BIENVENUE"
+msgstr "KARIBU"
+
+msgid "Bonjour, "
+msgstr "Bwakeye, "
+
+msgid "Continuer à regarder"
+msgstr "Bandanya kuraba"
+
+msgid "Découvrir"
+msgstr "Rondera ibishasha"
+
+msgid "Navigation de bas de page"
+msgstr "Uburyo bwo gukoresha ibiri hasi ku rupapuro"
+
+msgid "Votre espace"
+msgstr "Aho ukoresha"
+
+msgid "Assistance"
+msgstr "Ubufasha"
+
+msgid "À propos"
+msgstr "Ivyerekeye"
+
+msgid "Bandes-annonces"
+msgstr "Ivyerekanwa imbere"
+
+msgid "Mon profil"
+msgstr "Umwirondoro wanje"
+
+msgid "Créer un compte"
+msgstr "Gukora konti"
+
+msgid "Explorez des films et des séries, découvrez les tendances et les bandes-annonces, puis retrouvez vos contenus favoris dans votre liste personnelle."
+msgstr "Raba amafilimi n'uruhererekane, menya ibigezweho n'ivyerekanwa imbere, hanyuma usubire kuraba ivyo ukunda mu rutonde rwawe."
+
+msgid "Réseaux sociaux"
+msgstr "Imbuga ngurukanabumenyi"
+
+msgid "Retour en haut"
+msgstr "Subira hejuru"
+
+msgid "Consultez les réponses aux questions fréquentes, obtenez des conseils de lecture et trouvez les informations utiles pour votre compte."
+msgstr "Rondera inyishu z'ibibazo bikunda kubazwa, impanuro zo kuraba n'amakuru ajanye na konti yawe."
+
+msgid "FAQ et centre d'aide"
+msgstr "Ibibazo bikunda kubazwa n'ubufasha"
+
+msgid "CENTLEWOOD est une plateforme dédiée aux films et aux séries. Explorez le catalogue, découvrez les tendances et retrouvez des informations sur notre service."
+msgstr "CENTLEWOOD ni urubuga rw'ama filimi n'uruhererekane. Raba ibiriho, menya ibigezweho kandi urondere amakuru ajanye n'uburyo dukora."
+
+msgid "Confidentialité et cookies"
+msgstr "Ibanga n'ibikurikira ibikorwa vyawe"
+
+msgid "CENTLEWOOD est une plateforme dédiée aux films et aux séries. Nous facilitons la découverte de contenus et proposons un espace pour retrouver les titres qui vous intéressent."
+msgstr "CENTLEWOOD ni urubuga rw'ama filimi n'uruhererekane. Dufasha kumenya ibiriho kandi tugatanga ahantu ho kubika ivyo ushaka kuraba."
+
+msgid "Découvrir des contenus"
+msgstr "Menya ibiriho"
+
+msgid "Parcourez les films, les séries et les tendances, regardez des bandes-annonces et explorez les actualités de la plateforme."
+msgstr "Raba amafilimi, uruhererekane n'ibigezweho, raba ivyerekanwa imbere kandi umenye amakuru y'urubuga."
+
+msgid "Votre espace personnel"
+msgstr "Aho ukoresha wewe nyene"
+
+msgid "Connectez-vous pour gérer votre profil et retrouver les contenus que vous avez ajoutés à votre liste."
+msgstr "Injira kugira utunganye umwirondoro wawe kandi urabe ivyo washize ku rutonde rwawe."
+
+msgid "Une question sur Centlewood ?"
+msgstr "Ufise ikibazo kuri Centlewood?"
+
+msgid "Films et séries en illimité, et bien plus"
+msgstr "Amafilimi n'uruhererekane bitagira urugero, n'ibindi"
+
+msgid "À partir de 2,99 $US. Annulable à tout moment."
+msgstr "Guhera kuri US$2.99. Ushobora guhagarika igihe cose."
+
+msgid "Votre compte a été créé et vous êtes connecté."
+msgstr "Konti yawe yararemwe kandi winjiye."
+
+msgid "Veuillez remplir tous les champs."
+msgstr "Uzuza ibisabwa vyose."
+
+msgid "Connexion réussie, bienvenue %(username)s"
+msgstr "Winjiye neza, urakaza neza %(username)s"
+
+msgid "Votre compte est désactivé."
+msgstr "Konti yawe yarahagaritswe."
+
+msgid "Mot de passe incorrect."
+msgstr "Ijambobanga si ryo."
+
+msgid "Nom d'utilisateur ou email incorrect."
+msgstr "Izina ry'ukoresha canke imeyiri si vyo."
+
+msgid "Vous avez été déconnecté avec succès."
+msgstr "Wasohotse neza."
+
+msgid "Votre profil a été mis à jour avec succès."
+msgstr "Umwirondoro wawe wahinduwe neza."
+
+msgid "Erreur lors de la mise à jour : %(error)s"
+msgstr "Habaye ikosa mu guhindura: %(error)s"
+
+msgid "Le mot de passe actuel est incorrect."
+msgstr "Ijambobanga ukoresha ubu si ryo."
+
+msgid "Les nouveaux mots de passe ne correspondent pas."
+msgstr "Amabanga mashasha ntahura."
+
+msgid "Le mot de passe doit contenir au moins 8 caractères."
+msgstr "Ijambobanga ritegerezwa kugira nibura inyuguti 8."
+
+msgid "Vous n'avez pas la permission d'accéder à cette page."
+msgstr "Nta burenganzira ufise bwo kuraba uru rupapuro."
+
+msgid "Vous n'avez pas la permission de voir ce profil."
+msgstr "Nta burenganzira ufise bwo kuraba uwu mwirondoro."
+
+msgid "Utilisateur non trouvé."
+msgstr "Ukoresha ntiyabonetse."
+
+msgid "Cet email est déjà utilisé par un autre utilisateur."
+msgstr "Iyi imeyiri iramaze gukoreshwa n'uwundi muntu."
+
+msgid "Utilisateur %(username)s mis à jour avec succès."
+msgstr "Ukoresha %(username)s yahinduwe neza."
+
+msgid "Erreur lors de la mise à jour: %(error)s"
+msgstr "Habaye ikosa mu guhindura: %(error)s"
+
+msgid "Accès interdit. Cet espace est réservé au superutilisateur."
+msgstr "Ntivyemewe. Aha ni ah'abacungerezi bakuru gusa."
+
+msgid "Accès refusé. Vous n'avez pas les autorisations nécessaires pour accéder à cet espace."
+msgstr "Ntivyemewe. Nta burenganzira ufise bwo gushika aha."
+
+msgid "Votre adresse email"
+msgstr "Ime yiri yawe"
+
+msgid "Numéro de téléphone"
+msgstr "Inomero ya telefone"
+
+msgid "Votre adresse"
+msgstr "Aderese yawe"
+
+msgid "Nom d'utilisateur"
+msgstr "Izina ry'ukoresha"
+
+msgid "Mot de passe"
+msgstr "Ijambobanga"
+
+msgid "Confirmation du mot de passe"
+msgstr "Subiramwo ijambobanga"
+
+msgid "Un utilisateur avec cet email existe déjà."
+msgstr "Hari uwundi amaze gukoresha iyi imeyiri."
+
+msgid "Un utilisateur avec ce nom d'utilisateur existe déjà."
+msgstr "Hari uwundi amaze gukoresha iri zina."
+
+msgid "J'accepte les Conditions d'utilisation"
+msgstr "Ndemeza ko nemeye Amategeko yo gukoresha"
+
+msgid "Vous devez accepter les conditions d'utilisation pour créer un compte."
+msgstr "Utegerezwa kwemera amategeko yo gukoresha kugira ukore konti."
+
+msgid "Brouillon"
+msgstr "Integuro"
+
+msgid "Publié"
+msgstr "Yasohowe"
+
+msgid "Programmé"
+msgstr "Yatunganijwe"
+
+msgid "Archivé"
+msgstr "Yashizwe mu bubiko"
+
+msgid "Série"
+msgstr "Urukurikirane"
+
+msgid "Mini-série"
+msgstr "Urukurikirane rugufi"
+
+msgid "Anime"
+msgstr "Anime"
+
+msgid "Documentaire"
+msgstr "Filimi mbarankuru"
+
+msgid "Court-métrage"
+msgstr "Filimi ngufi"
+
+msgid "Liste des Films"
+msgstr "Urutonde rw'ama filimi"
+
+msgid "Découvrez notre catalogue de films."
+msgstr "Raba urutonde rw'ama filimi dufise."
+
+msgid "Rechercher un film..."
+msgstr "Rondera filimi..."
+
+msgid "Toutes catégories"
+msgstr "Amoko yose"
+
+msgid "Nouveautés"
+msgstr "Ibishasha"
+
+msgid "Centlewood - Films et séries en illimité"
+msgstr "Centlewood - Amafilimi n'uruhererekane bitagira urugero"
+
+msgid "WELCOME"
+msgstr "KARIBU"
+
+msgid "Admin dashboard"
+msgstr "Urubuga rw'umucungerezi"
+
+msgid "Admin"
+msgstr "Umucungerezi"
+
+msgid "Dashboard Admin"
+msgstr "Urubuga rw'ibikorwa rw'umucungerezi"
+
+msgid "Adresse e-mail"
+msgstr "Ime yili"
+
+msgid "Commencer"
+msgstr "Tanguza"
+
+msgid "Bonjour, centlewood!"
+msgstr "Murakaza neza, Centlewood!"
+
+msgid "Prêt à regarder Centlewood ? Saisissez votre adresse e-mail pour vous abonner ou réactiver votre abonnement."
+msgstr "Witeguye kuraba Centlewood? Andika imeyiri yawe kugira wiyandikishe canke usubire gutanguza ubunywanyi bwawe."
+
+msgid "Explorer les films"
+msgstr "Rondera amafilimi"
+
+msgid "Aucune nouveauté disponible pour le moment."
+msgstr "Nta mafilimi mashasha ahari ubu."
+
+msgid "Films tendances du moment"
+msgstr "Amafilimi akunzwe ubu"
+
+msgid "Séries tendances"
+msgstr "Uruhererekane rukunzwe"
+
+msgid "Trailers récents"
+msgstr "Ivyerekanwa imbere bishasha"
+
+msgid "Film"
+msgstr "Filimi"
+
+msgid "Regarder"
+msgstr "Raba"
+
+msgid "Aucun film tendance pour le moment. Inscrivez-vous pour découvrir notre catalogue !"
+msgstr "Nta filimi ikunzwe ihari ubu. Iyandikishe kugira urabe urutonde rwacu!"
+
+msgid "Aucune série tendance pour le moment."
+msgstr "Nta ruhererekane rukunzwe ruhari ubu."
+
+msgid "Aucun trailer récent."
+msgstr "Nta vyerekanwa imbere bishasha."
+
+msgid "🎬 Tous"
+msgstr "🎬 Vyose"
+
+msgid "💥 Action"
+msgstr "💥 Ibikorwa"
+
+msgid "😂 Comédie"
+msgstr "😂 Ibitwenza"
+
+msgid "🎭 Drame"
+msgstr "🎭 Ikinamico"
+
+msgid "🚀 Science-fiction"
+msgstr "🚀 Siyansi y'ibihimbano"
+
+msgid "👻 Horreur"
+msgstr "👻 Ivy'ubwoba"
+
+msgid "💖 Romance"
+msgstr "💖 Urukundo"
+
+msgid "🕵️ Thriller"
+msgstr "🕵️ Ibitera akanyamuneza"
+
+msgid "Résultats pour « %(search_query)s »"
+msgstr "Ivyabonetse kuri « %(search_query)s »"
+
+msgid "dans"
+msgstr "muri"
+
+msgid "Général"
+msgstr "Rusangi"
+
+msgid "Aucun film disponible"
+msgstr "Nta filimi zihari"
+
+msgid "Revenez bientôt pour découvrir nos films !"
+msgstr "Garuka vuba kuraba ama filimi yacu!"
+
+msgid "ajouté à votre liste"
+msgstr "vyashizwe ku rutonde rwawe"
+
+msgid "retiré de votre liste"
+msgstr "vyakuwe ku rutonde rwawe"
+
+msgid "Erreur"
+msgstr "Ikosa"
+
+msgid "impossible d'ajouter"
+msgstr "ntibishobotse kwongerako"
+
+msgid "Erreur réseau"
+msgstr "Ikosa ry'umuyoboro"
