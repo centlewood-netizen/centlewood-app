@@ -1,6 +1,26 @@
+from django.core import mail
 from django.test import SimpleTestCase, TestCase, override_settings
 from django.contrib.auth import get_user_model
 from django.urls import reverse
+
+
+@override_settings(EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend')
+class PasswordResetTests(TestCase):
+	def test_reset_request_sends_email_and_shows_confirmation(self):
+		user = get_user_model().objects.create_user(
+			username='password-reset-member',
+			email='password-reset@example.com',
+			password='test-password-123',
+		)
+
+		response = self.client.post(
+			reverse('account_reset_password'),
+			{'email': user.email},
+		)
+
+		self.assertRedirects(response, reverse('account_reset_password_done'))
+		self.assertEqual(len(mail.outbox), 1)
+		self.assertIn('/accounts/password/reset/key/', mail.outbox[0].body)
 
 
 class UserPageRedirectTests(SimpleTestCase):

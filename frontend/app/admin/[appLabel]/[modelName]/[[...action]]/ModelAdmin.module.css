@@ -97,6 +97,57 @@
   font-weight: 700;
 }
 
+.checkboxField {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.checkboxField legend {
+  padding: 0;
+  color: var(--admin-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.checkboxOptionList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 8px;
+  max-height: 220px;
+  overflow: auto;
+  padding: 10px;
+  border: 1px solid var(--admin-line);
+  border-radius: 6px;
+  background: var(--admin-card);
+}
+
+.checkboxOption {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--admin-ink);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.checkboxField .checkboxOption input[type='checkbox'] {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 1px 0 0;
+  accent-color: #ffce00;
+}
+
+.checkboxOption span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .field input:not([type='checkbox']),
 .field select,
 .field textarea,
@@ -190,6 +241,96 @@
   display: block;
   overflow-wrap: anywhere;
   font-weight: 400;
+}
+
+.teamMemberList {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.teamPermissionList {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 20px;
+  color: var(--admin-muted);
+  font-size: 12px;
+}
+
+.teamPermissionEditor {
+  display: grid;
+  gap: 6px;
+  max-height: 360px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.teamPermissionOption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--admin-muted);
+  font-size: 12px;
+}
+
+.teamPermissionOption input {
+  accent-color: var(--admin-accent, #b99700);
+}
+
+.teamMemberList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid var(--admin-line);
+  border-radius: 6px;
+  background: var(--admin-card);
+}
+
+.teamMemberList li > span {
+  display: grid;
+  gap: 4px;
+}
+
+.teamMemberList small,
+.teamManager {
+  color: var(--admin-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.teamManager {
+  color: var(--admin-accent, #b99700);
+  font-weight: 700;
+}
+
+.teamNotice {
+  margin: 0;
+  color: #287a45;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.teamRemove {
+  padding: 7px 10px;
+  border: 1px solid var(--admin-line);
+  border-radius: 6px;
+  background: var(--admin-card);
+  color: var(--admin-ink);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.teamRemove:disabled {
+  cursor: wait;
+  opacity: .65;
 }
 
 .actions {

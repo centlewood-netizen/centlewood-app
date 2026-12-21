@@ -71,7 +71,7 @@ class SerieAdminForm(forms.ModelForm):
         label="Statut de l'épisode",
         choices=Episode.STATUT_EPISODE_CHOICES,
         required=False,
-        initial='brouillon',
+        initial='publie',
     )
     episode_date_programmation = forms.DateTimeField(
         label="Date de programmation",
@@ -162,7 +162,7 @@ class SerieAdmin(ScheduledPublicationAdmin):
                     label="Statut de l'épisode",
                     choices=Episode.STATUT_EPISODE_CHOICES,
                     required=False,
-                    initial='brouillon',
+                    initial='publie',
                 )
                 attributes[f'{prefix}date_programmation'] = forms.DateTimeField(
                     label="Date de programmation",
@@ -300,10 +300,21 @@ class SerieAdmin(ScheduledPublicationAdmin):
         if obj.type_serie == 'mini_serie':
             season = obj.saisons.order_by('numero').first()
             if season is None:
+                season_status = (
+                    obj.statut
+                    if obj.statut in {'publie', 'programme'}
+                    else 'brouillon'
+                )
                 season = Saison.objects.create(
                     serie=obj,
                     numero=1,
                     titre='Épisodes',
+                    statut=season_status,
+                    date_programmation=(
+                        obj.date_programmation
+                        if season_status == 'programme'
+                        else None
+                    ),
                 )
             episode_indexes = [None]
             episode_indexes.extend(

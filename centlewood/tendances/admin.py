@@ -14,7 +14,7 @@ class TendanceTrailerInline(admin.TabularInline):
 class TendanceEpisodeInline(admin.TabularInline):
     model = TendanceEpisode
     extra = 1
-    fields = ('numero', 'titre', 'video_file')
+    fields = ('numero', 'titre', 'video_file', 'statut', 'date_programmation')
 
 class TendanceAdminForm(forms.ModelForm):
     episode_titre = forms.CharField(label="Titre de l'épisode", required=False)
@@ -210,6 +210,7 @@ class TendanceAdmin(admin.ModelAdmin):
                 numero=self.next_episode_number(form.instance),
                 titre=title,
                 video_file=video_file,
+                statut='publie',
             )
 
 @admin.register(TendanceTrailer)

@@ -3,6 +3,7 @@ import type {
   ApiPage,
   ContinueWatchingItem,
   Film,
+  FilmDetail,
   NewsComment,
   NewsPost,
   NewsReactionResult,
@@ -26,7 +27,7 @@ export function listFilms(query: URLSearchParams | string, init?: RequestInit) {
 }
 
 export function getFilmBySlug(slug: string, init?: RequestInit) {
-  return apiRequest<Film>(`movies/${encodeURIComponent(slug)}/`, init);
+  return apiRequest<FilmDetail>(`movies/${encodeURIComponent(slug)}/`, init);
 }
 
 export function getContinueWatching(init?: RequestInit) {
@@ -102,6 +103,13 @@ export function createSeriesPlaybackIdentity(episodeId: number | string) {
   );
 }
 
+export function createFilmPlaybackIdentity(slug: string) {
+  return apiRequest<PlaybackIdentity>(
+    `movies/${encodeURIComponent(slug)}/playback-token/`,
+    { method: 'POST', body: JSON.stringify({}) },
+  );
+}
+
 export function sendPlaybackHeartbeat(payload: PlaybackHeartbeat) {
   return apiRequest<{ ok: boolean; watched_seconds: number }>(
     'analytics/playback/heartbeat/',
@@ -153,15 +161,38 @@ export function reactToNews(postId: number, emoji: string) {
   });
 }
 
-export function listNewsComments(postId: number, init?: RequestInit) {
-  return apiRequest<ApiPage<NewsComment>>(`news/${postId}/comments/`, init);
+export async function listNewsComments(postId: number, init?: RequestInit) {
+  const pageSize = 100;
+  const firstPage = await apiRequest<ApiPage<NewsComment>>(
+    `news/${postId}/comments/?page_size=${pageSize}`,
+    init,
+  );
+  const commentsById = new Map(firstPage.results.map((comment) => [comment.id, comment]));
+  const pageCount = Math.ceil((firstPage.count ?? firstPage.results.length) / pageSize);
+
+  for (let page = 2; page <= pageCount; page += 1) {
+    const result = await apiRequest<ApiPage<NewsComment>>(
+      `news/${postId}/comments/?page_size=${pageSize}&page=${page}`,
+      init,
+    );
+    result.results.forEach((comment) => commentsById.set(comment.id, comment));
+  }
+
+  return { results: [...commentsById.values()], count: firstPage.count };
 }
 
-export function createNewsComment(postId: number, content: string) {
+export function createNewsComment(postId: number, content: string, parentId?: number) {
   return apiRequest<NewsComment>(`news/${postId}/comment/`, {
     method: 'POST',
-    body: JSON.stringify({ content }),
+    body: JSON.stringify({ content, ...(parentId !== undefined ? { parent: parentId } : {}) }),
   });
+}
+
+export function likeNewsComment(commentId: number) {
+  return apiRequest<{ liked: boolean; likes_count: number }>(
+    `news/comments/${commentId}/like/`,
+    { method: 'POST', body: JSON.stringify({}) },
+  );
 }
 
 export type AuthTokens = {
@@ -307,11 +338,23 @@ function errorMessage(payload: unknown, status: number): string {
     const detail = payload.detail;
     if (typeof detail === 'string') return detail;
   }
-  if (payload && typeof payload === 'object') {
-    const messages = Object.values(payload)
-      .flatMap((value) => (Array.isArray(value) ? value : [value]))
-      .filter((value): value is string => typeof value === 'string');
-    if (messages.length) return messages.join(' ');
+  const collectMessages = (value: unknown, fieldPath = ''): string[] => {
+    if (typeof value === 'string') {
+      return [fieldPath ? `${fieldPath}: ${value}` : value];
+    }
+    if (Array.isArray(value)) {
+      return value.flatMap((item) => collectMessages(item, fieldPath));
+    }
+    if (value && typeof value === 'object') {
+      return Object.entries(value).flatMap(([field, nestedValue]) =>
+        collectMessages(nestedValue, fieldPath ? `${fieldPath}.${field}` : field),
+      );
+    }
+    return [];
+  };
+  const messages = collectMessages(payload);
+  if (messages.length) {
+    return messages.join(' ');
   }
   return `La requête API a échoué (HTTP ${status}).`;
 }
@@ -327,6 +370,8 @@ export async function apiRequest<T>(
   init: RequestInit = {},
 ): Promise<T> {
   const url = getApiUrl(path);
+  const requestPath = new URL(url).pathname.replace(/\/+$/, '');
+  const isAuthTokenRequest = /\/auth\/token(?:\/refresh)?$/.test(requestPath);
   const headers = new Headers(init.headers);
   headers.set('Accept', 'application/json');
   if (init.body && !(init.body instanceof FormData) && !headers.has('Content-Type')) {
@@ -343,7 +388,7 @@ export async function apiRequest<T>(
     return fetch(url, { ...init, headers: requestHeaders });
   };
 
-  const initialAccessToken = getStoredAccessToken();
+  const initialAccessToken = isAuthTokenRequest ? null : getStoredAccessToken();
   let response: Response;
   try {
     response = await send(initialAccessToken);
@@ -359,6 +404,10 @@ export async function apiRequest<T>(
       const refreshedAccessToken = await refreshAccessToken(initialAccessToken);
       if (refreshedAccessToken) {
         response = await send(refreshedAccessToken);
+        if (response.status === 401) {
+          clearAuthTokens();
+          sessionExpired = true;
+        }
       } else {
         sessionExpired = true;
       }

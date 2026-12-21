@@ -1,5 +1,6 @@
 export type ApiPage<T> = {
   results: T[];
+  count?: number;
 };
 
 export type Film = {
@@ -23,6 +24,19 @@ export type Film = {
   is_active: boolean;
 };
 
+export type FilmPart = {
+  id: number;
+  order: number;
+  title: string;
+  description: string;
+  video_url: string | null;
+  has_video: boolean;
+};
+
+export type FilmDetail = Film & {
+  parts: FilmPart[];
+};
+
 export type ContinueWatchingItem = {
   id: number;
   content_type: 'film' | 'episode';
@@ -42,7 +56,7 @@ export type ContinueWatchingItem = {
 
 export type UserListItem = {
   id: number;
-  content_type: 'film' | 'series' | 'trend' | 'unknown';
+  content_type: 'film' | 'series' | 'trend' | 'trailer' | 'unknown';
   content_id: number;
   title: string;
   description: string;
@@ -101,6 +115,7 @@ export type TrendEpisode = {
   duration_seconds: number;
   vues: number;
   likes: number;
+  user_liked: boolean;
 };
 
 export type TrendSeason = {
@@ -125,6 +140,7 @@ export type Trend = {
   vues: number;
   likes: number;
   episode_count: number;
+  user_liked: boolean;
 };
 
 export type TrendDetail = Trend & {
@@ -138,7 +154,7 @@ export type PlaybackIdentity = {
 
 export type PlaybackHeartbeat = PlaybackIdentity & {
   sequence: number;
-  content_type: 'series';
+  content_type: 'film' | 'series';
   content_id: number;
   position_seconds: number;
   duration_seconds: number;
@@ -165,16 +181,23 @@ export type NewsPost = {
   image_url: string | null;
   created_at: string;
   comments_count: number;
+  recent_comments: NewsComment[];
   likes_count: number;
   reaction_counts: Record<string, number>;
   user_reaction: string | null;
+  user_reactions: string[];
 };
 
 export type NewsComment = {
   id: number;
   content: string;
   author: string;
+  author_profile_picture_url: string | null;
   created_at: string;
+  parent_id: number | null;
+  replies: NewsComment[];
+  likes_count: number;
+  user_liked: boolean;
 };
 
 export type NewsReactionResult = {
@@ -182,4 +205,5 @@ export type NewsReactionResult = {
   emoji: string | null;
   likes_count: number;
   reaction_counts: Record<string, number>;
+  user_reactions: string[];
 };

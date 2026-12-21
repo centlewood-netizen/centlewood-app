@@ -406,6 +406,10 @@ class SingleLanguageSeasonEpisodeAdminTests(TestCase):
 			list(season.episodes.order_by('numero').values_list('titre', flat=True)),
 			['Premier épisode', 'Deuxième épisode', 'Troisième épisode'],
 		)
+		self.assertEqual(
+			list(season.episodes.order_by('numero').values_list('statut', flat=True)),
+			['publie', 'publie', 'publie'],
+		)
 		change_url = reverse('admin:tendances_tendance_change', args=(tendance.pk,))
 		self.assertContains(
 			self.client.get(change_url),

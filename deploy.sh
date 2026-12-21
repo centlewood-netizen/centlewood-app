@@ -137,7 +137,7 @@ run_predeploy_tasks() {
     -e REDIS_PORT=6379 \
     -e ELASTICSEARCH_URL=http://elasticsearch:9200 \
     "$BACKEND_IMAGE" \
-    python manage.py migrate --noinput
+    python manage.py migrate --fake-initial --noinput
 
   echo "Collecting static assets into the shared volume..."
   docker run --rm \

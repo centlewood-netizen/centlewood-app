@@ -1,4 +1,6 @@
 from django.conf import settings
+from django.contrib.contenttypes.fields import GenericForeignKey
+from django.contrib.contenttypes.models import ContentType
 from django.db import models
 from django.utils import timezone
 
@@ -15,6 +17,7 @@ class Subscription(models.Model):
     max_quality = models.CharField(max_length=12, choices=QUALITY_CHOICES)
     max_screens = models.PositiveSmallIntegerField()
     max_profiles = models.PositiveSmallIntegerField()
+    selection_required = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -30,9 +33,12 @@ class Profile(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, related_name='member_profiles', on_delete=models.CASCADE)
     name = models.CharField(max_length=60)
     avatar = models.CharField(max_length=255, blank=True)
+    avatar_image = models.ImageField(upload_to='profiles/members/', blank=True, null=True)
     pin_code = models.CharField(max_length=128, blank=True)
+    account_password_hash = models.CharField(max_length=128, blank=True)
     is_main_profile = models.BooleanField(default=False)
     is_locked = models.BooleanField(default=False)
+    is_suspended = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -40,9 +46,46 @@ class Profile(models.Model):
         constraints = [models.UniqueConstraint(fields=['user'], condition=models.Q(is_main_profile=True), name='one_main_profile_per_user')]
 
 
+class ProfileMediaState(models.Model):
+    STATE_CHOICES = [
+        ('saved', 'Ma liste'),
+        ('liked', 'J’aime'),
+        ('progress', 'Progression'),
+    ]
+
+    profile = models.ForeignKey(
+        Profile,
+        related_name='media_states',
+        on_delete=models.CASCADE,
+    )
+    state = models.CharField(max_length=12, choices=STATE_CHOICES)
+    content_type = models.ForeignKey(ContentType, on_delete=models.CASCADE)
+    object_id = models.PositiveBigIntegerField()
+    content_object = GenericForeignKey('content_type', 'object_id')
+    position_seconds = models.PositiveIntegerField(default=0)
+    duration_seconds = models.PositiveIntegerField(default=0)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['profile', 'state', 'content_type', 'object_id'],
+                name='unique_profile_media_state',
+            ),
+        ]
+        indexes = [
+            models.Index(fields=['profile', 'state', '-updated_at']),
+        ]
+
+
 class PaymentAttempt(models.Model):
     STATUS_CHOICES = [('pending', 'En attente'), ('successful', 'Payé'), ('failed', 'Échoué')]
-    PROVIDER_CHOICES = [('flutterwave', 'Flutterwave')]
+    PROVIDER_CHOICES = [
+        ('card', 'Carte (simulation)'),
+        ('paypal', 'PayPal Sandbox'),
+        ('lumicash_mock', 'Lumicash (simulation)'),
+        ('flutterwave', 'Flutterwave Test'),
+    ]
     user = models.ForeignKey(settings.AUTH_USER_MODEL, related_name='payment_attempts', on_delete=models.CASCADE)
     provider = models.CharField(max_length=20, choices=PROVIDER_CHOICES, default='flutterwave')
     plan_type = models.CharField(max_length=12, choices=Subscription.PLAN_CHOICES)

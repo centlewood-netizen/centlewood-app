@@ -35,10 +35,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       const detail = (event as CustomEvent<ApiErrorDetail>).detail;
       if (!detail) return;
 
-      if (detail.sessionExpired || detail.status === 401) {
+      if (detail.sessionExpired) {
         notify(t('sessionExpired'));
+      } else if (detail.status === 401) {
+        notify(detail.message || t('requestError'));
       } else if (detail.status === 403) {
-        notify(t('forbidden'));
+        notify(detail.message || t('forbidden'));
       } else {
         notify(detail.messageKey ? t(detail.messageKey) : detail.message || t('requestError'));
       }

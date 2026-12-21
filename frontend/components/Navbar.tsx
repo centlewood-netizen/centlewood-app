@@ -23,6 +23,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
   const { t } = useI18n();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isSuperuser, setIsSuperuser] = useState(false);
+  const [canPublish, setCanPublish] = useState(false);
   const pathname = usePathname().replace(/^\/(fr|en|sw|rn)(?=\/|$)/, '') || '/';
   const isLanding = pathname === '/';
   const router = useRouter();
@@ -34,16 +35,27 @@ export default function Navbar({ locale }: { locale: Locale }) {
     const authenticated = hasAuthTokens();
     setIsAuthenticated(authenticated);
     setIsSuperuser(false);
+    setCanPublish(false);
 
     if (!authenticated) return;
 
     const controller = new AbortController();
-    void apiRequest<{ is_superuser: boolean }>('auth/profile/', { signal: controller.signal })
-      .then(({ is_superuser }) => {
-        if (!controller.signal.aborted) setIsSuperuser(is_superuser);
+    void apiRequest<{
+      is_superuser: boolean;
+      is_staff: boolean;
+      account_type: 'owner' | 'member';
+    }>('auth/profile/', { signal: controller.signal })
+      .then(({ is_superuser, is_staff, account_type }) => {
+        if (!controller.signal.aborted) {
+          setIsSuperuser(is_superuser);
+          setCanPublish(is_staff && !is_superuser && account_type === 'owner');
+        }
       })
       .catch(() => {
-        if (!controller.signal.aborted) setIsSuperuser(false);
+        if (!controller.signal.aborted) {
+          setIsSuperuser(false);
+          setCanPublish(false);
+        }
       });
 
     return () => controller.abort();
@@ -84,6 +96,11 @@ export default function Navbar({ locale }: { locale: Locale }) {
           <Link className="site-navbar-subscriptions" href={localePath('/subscriptions', locale)}>
             Abonnements
           </Link>
+          {isAuthenticated && canPublish && (
+            <Link className="site-navbar-login" href={localePath('/publication', locale)}>
+              {t('publishContent')}
+            </Link>
+          )}
           {isAuthenticated && isSuperuser && !isLanding && (
             <Link className="site-navbar-login site-navbar-admin" href={localePath('/admin', locale)}>
               {t('admin')}

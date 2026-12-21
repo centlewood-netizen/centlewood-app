@@ -12,10 +12,12 @@ import styles from './AdminDashboard.module.css';
 type AdminModel = { name: string; app_label: string; model_name: string };
 type AdminApp = { name: string; app_label: string; model_count: number; models: AdminModel[] };
 type AdminDashboardData = {
-  films_count: number;
-  series_count: number;
-  posts_count: number;
+  is_superuser: boolean;
+  films_count: number | null;
+  series_count: number | null;
+  posts_count: number | null;
   apps: AdminApp[];
+  team_management: boolean;
   recent_actions: {
     action: 'added' | 'changed' | 'deleted';
     object_repr: string;
@@ -33,6 +35,7 @@ const words = {
     groups: 'Comptes', social: 'Comptes sociaux', films: 'Films & Trailers',
     list: 'Maliste', series: 'Series', sites: 'Sites', trends: 'Tendances',
     users: 'Users', search: 'Rechercher une application ou un modèle',
+    team: 'Gestion des équipes',
     recent: 'Actions récentes', site: 'Voir le site', logout: 'Déconnexion',
     manage: 'ESPACE DE GESTION', add: 'Ajouter', edit: 'Modifier',
     added: 'Ajout', changed: 'Modification', deleted: 'Suppression',
@@ -45,6 +48,7 @@ const words = {
     groups: 'Accounts', social: 'Social accounts', films: 'Films & Trailers',
     list: 'My List', series: 'Series', sites: 'Sites', trends: 'Trends',
     users: 'Users', search: 'Search for an application or model',
+    team: 'Team management',
     recent: 'Recent actions', site: 'View site', logout: 'Log out',
     manage: 'MANAGEMENT', add: 'Add', edit: 'Edit',
     added: 'Added', changed: 'Changed', deleted: 'Deleted',
@@ -57,6 +61,7 @@ const words = {
     groups: 'Akaunti', social: 'Akaunti za kijamii', films: 'Filamu na trela',
     list: 'Orodha yangu', series: 'Mifululizo', sites: 'Tovuti', trends: 'Mwenendo',
     users: 'Watumiaji', search: 'Tafuta programu au modeli',
+    team: 'Usimamizi wa kikundi',
     recent: 'Shughuli za hivi karibuni', site: 'Tazama tovuti', logout: 'Ondoka',
     manage: 'USIMAMIZI', add: 'Ongeza', edit: 'Hariri',
     added: 'Imeongezwa', changed: 'Imebadilishwa', deleted: 'Imefutwa',
@@ -69,6 +74,7 @@ const words = {
     groups: 'Konti', social: 'Konti zo ku mbuga', films: 'Amafilime na za trailer',
     list: 'Urutonde rwanje', series: 'Ibiganiro', sites: 'Imbuga', trends: 'Ibikundwa',
     users: 'Abakoresha', search: 'Rondera porogarama canke ikintu',
+    team: 'Gucungera umugwi',
     recent: 'Ibikorwa vya vuba', site: 'Raba urubuga', logout: 'Sohoka',
     manage: 'UBUYOBOZI', add: 'Ongerako', edit: 'Hindura',
     added: 'Vyongereweko', changed: 'Vyahinduwe', deleted: 'Vyahanaguwe',
@@ -201,12 +207,24 @@ export default function AdminHomePage() {
               {modelLabel(app)}
             </Link>
           ))}
-          <Link className="admin-sidebar-link" href={localePath('/dashboard/admin/analytics', locale)}>
-            <span>▥</span>{locale === 'fr' ? 'Analytiques' : 'Analytics'}
-          </Link>
-          <Link className="admin-sidebar-link" href={localePath('/dashboard/admin/logs', locale)}>
-            <span>☷</span>{locale === 'fr' ? 'Journal d’activité' : 'Activity log'}
-          </Link>
+          {dashboard?.team_management && (
+            <Link
+              className="admin-sidebar-link"
+              href={localePath('/admin/auth/group/add/', locale)}
+            >
+              <span>♟</span>{t.team}
+            </Link>
+          )}
+          {dashboard?.is_superuser && (
+            <>
+              <Link className="admin-sidebar-link" href={localePath('/dashboard/admin/analytics', locale)}>
+                <span>▥</span>{locale === 'fr' ? 'Analytiques' : 'Analytics'}
+              </Link>
+              <Link className="admin-sidebar-link" href={localePath('/dashboard/admin/logs', locale)}>
+                <span>☷</span>{locale === 'fr' ? 'Journal d’activité' : 'Activity log'}
+              </Link>
+            </>
+          )}
         </nav>
         <Link className="admin-sidebar-logout" href={localePath('/logout-confirm', locale)}>
           <span>⇥</span>{t.logout}

@@ -3,15 +3,11 @@ import logging
 import uuid
 from decimal import Decimal, InvalidOperation
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 from django.conf import settings
-from django.db import transaction
-from django.utils import timezone
-
 from .models import PaymentAttempt
-from .services import subscribe_user
+from .services import activate_user_subscription
 
 logger = logging.getLogger(__name__)
 
@@ -36,6 +32,8 @@ def _flutterwave_request(path, *, method='GET', payload=None):
     secret = getattr(settings, 'FLUTTERWAVE_SECRET_KEY', '')
     if not secret:
         raise PaymentConfigurationError('Flutterwave n’est pas configuré sur le serveur.')
+    if not secret.startswith('FLWSECK_TEST-'):
+        raise PaymentConfigurationError('Le mode de paiement test exige une clé secrète Flutterwave FLWSECK_TEST-.')
     body = json.dumps(payload).encode('utf-8') if payload is not None else None
     request = Request(
         f'{FLUTTERWAVE_API}{path}',
@@ -61,6 +59,8 @@ def _flutterwave_request(path, *, method='GET', payload=None):
 def initialize_flutterwave_payment(*, user, plan_type, locale='fr'):
     if plan_type not in PLAN_PRICES_USD:
         raise ValueError('Formule d’abonnement invalide.')
+    if not user.email:
+        raise ValueError('Une adresse e-mail est requise pour payer avec Flutterwave.')
     if locale not in {'fr', 'en', 'sw', 'rn'}:
         locale = 'fr'
 
@@ -73,42 +73,12 @@ def initialize_flutterwave_payment(*, user, plan_type, locale='fr'):
         user=user, plan_type=plan_type, tx_ref=tx_ref, amount=amount, currency=currency,
     )
 
-    frontend_base = getattr(settings, 'FRONTEND_BASE_URL', '').rstrip('/')
-    if not frontend_base:
-        if settings.DEBUG:
-            frontend_base = 'http://127.0.0.1:3000'
-        else:
-            frontend_base = f"https://{settings.SITE_DOMAIN.strip('/')}"
-    callback_url = f'{frontend_base}/{locale}/subscriptions/payment-result/'
-    full_name = user.get_full_name().strip() or user.get_username()
-    try:
-        result = _flutterwave_request('/payments', method='POST', payload={
-            'tx_ref': tx_ref,
-            'amount': str(amount),
-            'currency': currency,
-            'redirect_url': callback_url,
-            'payment_options': getattr(settings, 'FLUTTERWAVE_PAYMENT_OPTIONS', 'card'),
-            'customer': {'email': user.email, 'name': full_name},
-            'customizations': {
-                'title': 'Centlewood',
-                'description': f"Abonnement {plan_type}",
-            },
-        })
-    except (PaymentConfigurationError, PaymentProviderError):
+    if not getattr(settings, 'FLUTTERWAVE_PUBLIC_KEY', '').startswith('FLWPUBK_TEST-'):
         payment.status = 'failed'
         payment.save(update_fields=['status'])
-        raise
-
-    link = (result.get('data') or {}).get('link')
-    parsed_link = urlsplit(link or '')
-    if result.get('status') != 'success' or parsed_link.scheme != 'https' or parsed_link.hostname != 'checkout.flutterwave.com':
-        payment.status = 'failed'
-        payment.save(update_fields=['status'])
-        logger.warning('Flutterwave did not return a valid hosted checkout link.')
-        raise PaymentProviderError('Flutterwave n’a pas fourni de lien de paiement valide.')
-
-    payment.checkout_url = link
-    payment.save(update_fields=['checkout_url'])
+        raise PaymentConfigurationError(
+            'Ajoutez FLUTTERWAVE_PUBLIC_KEY=FLWPUBK_TEST-… dans le fichier .env, puis redémarrez Django.'
+        )
     return payment
 
 
@@ -141,14 +111,7 @@ def confirm_flutterwave_payment(*, user, tx_ref, transaction_id):
             payment.save(update_fields=['status', 'provider_transaction_id'])
         raise ValueError('Le paiement n’a pas été confirmé par Flutterwave.')
 
-    with transaction.atomic():
-        payment = PaymentAttempt.objects.select_for_update().get(pk=payment.pk, user=user)
-        if payment.status == 'successful':
-            return payment
-        subscription = subscribe_user(user, payment.plan_type)
-        payment.status = 'successful'
-        payment.provider_transaction_id = str(transaction_id)
-        payment.subscription = subscription
-        payment.paid_at = timezone.now()
-        payment.save(update_fields=['status', 'provider_transaction_id', 'subscription', 'paid_at'])
-        return payment
+    return activate_user_subscription(
+        user_id=user.pk, plan_id=payment.plan_type, transaction_id=transaction_id,
+        provider='flutterwave', payment_attempt_id=payment.pk,
+    )

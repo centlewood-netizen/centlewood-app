@@ -9,6 +9,7 @@ import { ApiError, apiRequest, getApiErrorMessage } from '../../../../../lib/api
 import { localePath } from '../../../../../lib/i18n';
 import AdminThemeToggle, { useAdminTheme } from '../../../AdminThemeToggle';
 import dashboardStyles from '../../../AdminDashboard.module.css';
+import GroupAssignmentPanel from './GroupAssignmentPanel';
 import styles from './ModelAdmin.module.css';
 
 type AdminField = {
@@ -97,7 +98,12 @@ type AdminApp = {
   app_label: string;
   models: { name: string; app_label: string; model_name: string }[];
 };
-type AdminDashboardData = { apps: AdminApp[] };
+type AdminDashboardData = {
+  is_superuser: boolean;
+  apps: AdminApp[];
+  team_management: boolean;
+  can_create_group: boolean;
+};
 type CurrentUser = { username: string; email: string };
 
 const words = {
@@ -111,6 +117,8 @@ const words = {
     confirmDelete: 'Voulez-vous vraiment supprimer cet élément ?', previous: 'Précédent',
     next: 'Suivant', page: 'Page', of: 'sur', home: 'Accueil',
     analytics: 'Analytiques', logs: 'Journal d’activité', users: 'Utilisateurs',
+    team: 'Gestion des équipes', teamAssignment: 'Affecter un utilisateur',
+    createGroup: 'Créer un groupe',
     site: 'Voir le site', logout: 'Déconnexion', manage: 'Administration',
   },
   en: {
@@ -123,6 +131,7 @@ const words = {
     confirmDelete: 'Are you sure you want to delete this entry?', previous: 'Previous',
     next: 'Next', page: 'Page', of: 'of', home: 'Home',
     analytics: 'Analytics', logs: 'Activity log', users: 'Users',
+    team: 'Team management', teamAssignment: 'Assign a user', createGroup: 'Create a group',
     site: 'View site', logout: 'Log out', manage: 'Administration',
   },
   sw: {
@@ -135,6 +144,8 @@ const words = {
     confirmDelete: 'Una uhakika unataka kufuta kipengee hiki?', previous: 'Iliyotangulia',
     next: 'Inayofuata', page: 'Ukurasa', of: 'ya', home: 'Nyumbani',
     analytics: 'Takwimu', logs: 'Kumbukumbu za shughuli', users: 'Watumiaji',
+    team: 'Usimamizi wa kikundi', teamAssignment: 'Ongeza mtumiaji',
+    createGroup: 'Unda kikundi',
     site: 'Tazama tovuti', logout: 'Ondoka', manage: 'Usimamizi',
   },
   rn: {
@@ -147,6 +158,8 @@ const words = {
     confirmDelete: 'Urashaka vy’ukuri gusiba iki kintu?', previous: 'Inyuma',
     next: 'Imbere', page: 'Urupapuro', of: 'kuri', home: 'Ahabanza',
     analytics: 'Ivyegeranyo', logs: 'Ibikorwa', users: 'Abakoresha',
+    team: 'Gucungera umugwi', teamAssignment: 'Ongerako uwukoresha',
+    createGroup: 'Rema umugwi',
     site: 'Raba urubuga', logout: 'Sohoka', manage: 'Ubuyobozi',
   },
 } as const;
@@ -212,7 +225,14 @@ export default function ModelAdminPage() {
   const modelName = params.modelName;
   const action = params.action || [];
   const isAdd = action[0] === 'add';
+  const isFilmAddForm = appLabel.toLowerCase() === 'films'
+    && modelName.toLowerCase() === 'film'
+    && isAdd;
   const isEdit = action.length === 2 && action[1] === 'change';
+  const isGroupAssignment = appLabel === 'auth'
+    && modelName === 'group'
+    && isAdd
+    && searchParams.get('mode') !== 'create';
   const objectId = isEdit ? action[0] : '';
   const basePath = `/admin/${appLabel}/${modelName}/`;
   const apiPath = `admin/models/${encodeURIComponent(appLabel)}/${encodeURIComponent(modelName)}/`;
@@ -220,6 +240,9 @@ export default function ModelAdminPage() {
   const [listData, setListData] = useState<ListData | null>(null);
   const [apps, setApps] = useState<AdminApp[]>([]);
   const [user, setUser] = useState<CurrentUser | null>(null);
+  const [teamManagement, setTeamManagement] = useState(false);
+  const [isSuperuser, setIsSuperuser] = useState(false);
+  const [canCreateGroup, setCanCreateGroup] = useState(false);
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
   const [query, setQuery] = useState('');
@@ -231,6 +254,7 @@ export default function ModelAdminPage() {
   const [fieldValues, setFieldValues] = useState<Record<string, string>>({});
   const [serieType, setSerieType] = useState('');
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
+  const [filmTitleSuggestions, setFilmTitleSuggestions] = useState<string[]>([]);
   const [inlineErrors, setInlineErrors] = useState<Record<string, InlineValidationErrors>>({});
   const [relationChoices, setRelationChoices] = useState<
     Record<string, { value: string; label: string }[]>
@@ -251,8 +275,14 @@ export default function ModelAdminPage() {
         const indexB = appOrder.indexOf(b.app_label.toLowerCase());
         return (indexA < 0 ? appOrder.length : indexA) - (indexB < 0 ? appOrder.length : indexB);
       }));
+      setIsSuperuser(dashboard.is_superuser);
+      setTeamManagement(dashboard.team_management);
+      setCanCreateGroup(dashboard.can_create_group);
       setUser(currentUser);
-      if (isAdd) {
+      if (isGroupAssignment) {
+        setFormSchema(null);
+        setListData(null);
+      } else if (isAdd) {
         const formQuery = new URLSearchParams(routeQuery);
         formQuery.set('form', 'add');
         const result = await apiRequest<FormSchema>(`${apiPath}?${formQuery}`);
@@ -273,11 +303,31 @@ export default function ModelAdminPage() {
     } finally {
       setLoading(false);
     }
-  }, [apiPath, isAdd, isEdit, objectId, page, query, routeQuery, t.error]);
+  }, [apiPath, isAdd, isEdit, isGroupAssignment, objectId, page, query, routeQuery, t.error]);
 
   useEffect(() => {
     void load();
   }, [load]);
+
+  useEffect(() => {
+    if (!isFilmAddForm) {
+      setFilmTitleSuggestions([]);
+      return;
+    }
+
+    let active = true;
+    apiRequest<{ titles: string[] }>('admin/film-title-suggestions/')
+      .then((result) => {
+        if (active) setFilmTitleSuggestions(result.titles);
+      })
+      .catch((requestError: unknown) => {
+        if (active) setError(getApiErrorMessage(requestError, t.error, t.error));
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [isFilmAddForm, t.error]);
 
   useEffect(() => {
     if (!formSchema) return;
@@ -370,8 +420,11 @@ export default function ModelAdminPage() {
   }, [formSchema]);
 
   const title = useMemo(
-    () => formSchema?.label || listData?.label_plural || modelName,
-    [formSchema?.label, listData?.label_plural, modelName],
+    () => (isGroupAssignment ? t.teamAssignment : null)
+      || formSchema?.label
+      || listData?.label_plural
+      || modelName,
+    [formSchema?.label, isGroupAssignment, listData?.label_plural, modelName, t.teamAssignment],
   );
 
   async function submitForm(event: FormEvent<HTMLFormElement>) {
@@ -502,6 +555,12 @@ export default function ModelAdminPage() {
     const selectedId = fieldValues[inputName]
       ?? (Array.isArray(initial) ? initial[0] : displayValue(initial));
     const commonProps = { name: inputName, disabled };
+    const isGroupRelationCheckboxes = (
+      field.type === 'multiselect'
+      && appLabel.toLowerCase() === 'auth'
+      && modelName.toLowerCase() === 'group'
+      && (field.name === 'members' || field.name === 'permissions')
+    );
 
     if (field.hidden) {
       return (
@@ -511,6 +570,69 @@ export default function ModelAdminPage() {
           name={inputName}
           value={displayValue(initial)}
         />
+      );
+    }
+
+    if (isGroupRelationCheckboxes) {
+      const choices = relationChoices[inputName] || field.choices;
+      const selectedValues = selectedMultiselects[inputName]
+        ?? (Array.isArray(initial) ? initial : []);
+
+      return (
+        <fieldset className={`${styles.field} ${styles.checkboxField}`} key={key} disabled={disabled}>
+          <legend>{field.label}{field.required ? ' *' : ''}</legend>
+          <div className={styles.checkboxOptionList}>
+            {choices.map((choice) => (
+              <label className={styles.checkboxOption} key={`${inputName}-${choice.value}`}>
+                <input
+                  type="checkbox"
+                  name={inputName}
+                  value={choice.value}
+                  checked={selectedValues.includes(choice.value)}
+                  disabled={disabled}
+                  onChange={(event) => {
+                    const checked = event.currentTarget.checked;
+                    setSelectedMultiselects((current) => {
+                      const values = current[inputName]
+                        ?? (Array.isArray(initial) ? initial : []);
+                      return {
+                        ...current,
+                        [inputName]: checked
+                          ? [...new Set([...values, choice.value])]
+                          : values.filter((value) => value !== choice.value),
+                      };
+                    });
+                  }}
+                />
+                <span>{choice.label}</span>
+              </label>
+            ))}
+          </div>
+          {field.help_text && <small>{field.help_text}</small>}
+          {(fieldErrors[inputName] || fieldErrors[field.name])?.map((message, index) => (
+            <small className={styles.validationError} key={`${inputName}-error-${index}`} role="alert">
+              {message}
+            </small>
+          ))}
+          {related && (
+            <span className={styles.relatedActions}>
+              {related.can_add && (() => {
+                const addUrl = `${localePath(`${relatedPath}add/`, locale)}${relatedQuery}`;
+                return (
+                  <Link
+                    href={addUrl}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      window.open(addUrl, 'centlewood-admin-related', 'popup,width=1000,height=800');
+                    }}
+                  >
+                    + {t.add}
+                  </Link>
+                );
+              })()}
+            </span>
+          )}
+        </fieldset>
       );
     }
 
@@ -609,7 +731,14 @@ export default function ModelAdminPage() {
             name={inputName}
             defaultValue={field.type === 'file' ? undefined : displayValue(initial)}
             required={requiredOverride && (isAdd || field.type !== 'file')}
-            autoComplete={field.sensitive ? 'new-password' : undefined}
+            autoComplete={
+              field.sensitive
+                ? 'new-password'
+                : field.name === 'titre'
+                  ? 'off'
+                  : undefined
+            }
+            list={isFilmAddForm && inputName === 'titre' ? 'film-title-suggestions' : undefined}
             disabled={disabled}
           />
         )}
@@ -761,15 +890,27 @@ export default function ModelAdminPage() {
               </Link>
             );
           })}
-          <Link className="admin-sidebar-link" href={localePath('/dashboard/admin/analytics', locale)}>
-            <span aria-hidden="true">▥</span>{t.analytics}
-          </Link>
-          <Link className="admin-sidebar-link" href={localePath('/dashboard/admin/logs', locale)}>
-            <span aria-hidden="true">☷</span>{t.logs}
-          </Link>
-          <Link className="admin-sidebar-link" href={localePath('/dashboard/admin/users', locale)}>
-            <span aria-hidden="true">♟</span>{t.users}
-          </Link>
+          {teamManagement && (
+            <Link
+              className={`admin-sidebar-link${isGroupAssignment ? ' active' : ''}`}
+              href={localePath('/admin/auth/group/add/', locale)}
+            >
+              <span aria-hidden="true">♟</span>{t.team}
+            </Link>
+          )}
+          {isSuperuser && (
+            <>
+              <Link className="admin-sidebar-link" href={localePath('/dashboard/admin/analytics', locale)}>
+                <span aria-hidden="true">▥</span>{t.analytics}
+              </Link>
+              <Link className="admin-sidebar-link" href={localePath('/dashboard/admin/logs', locale)}>
+                <span aria-hidden="true">☷</span>{t.logs}
+              </Link>
+              <Link className="admin-sidebar-link" href={localePath('/dashboard/admin/users', locale)}>
+                <span aria-hidden="true">♟</span>{t.users}
+              </Link>
+            </>
+          )}
         </nav>
         <Link className="admin-sidebar-logout" href={localePath('/logout-confirm', locale)}>
           <span aria-hidden="true">⇥</span>{t.logout}
@@ -824,9 +965,23 @@ export default function ModelAdminPage() {
             <div className="admin-panel-heading">
               <div>
                 <p className="admin-panel-eyebrow">{appLabel}</p>
-                <h1>{editMode ? `${isAdd ? t.add : t.edit} : ${title}` : title}</h1>
+                <h1>
+                  {isGroupAssignment
+                    ? title
+                    : editMode
+                      ? `${isAdd ? t.add : t.edit} : ${title}`
+                      : title}
+                </h1>
               </div>
               <div className={styles.headingActions}>
+                {isGroupAssignment && canCreateGroup && (
+                  <Link
+                    className="filter-chip"
+                    href={localePath(`${basePath}add/?mode=create`, locale)}
+                  >
+                    + {t.createGroup}
+                  </Link>
+                )}
                 {!editMode && listData?.can_add && (
                   <Link className="filter-chip" href={localePath(`${basePath}add/`, locale)}>
                     + {t.add}
@@ -838,6 +993,8 @@ export default function ModelAdminPage() {
 
             {error && <p className="admin-error" role="alert">{error}</p>}
             {loading && <p className="status">{t.loading}</p>}
+
+            {!loading && isGroupAssignment && <GroupAssignmentPanel />}
 
             {!loading && !editMode && listData && (
               <>
@@ -884,6 +1041,13 @@ export default function ModelAdminPage() {
 
             {!loading && editMode && formSchema && (
               <form className={`admin-user-form ${styles.form}`} onSubmit={submitForm}>
+                {isFilmAddForm && (
+                  <datalist id="film-title-suggestions">
+                    {filmTitleSuggestions.map((title) => (
+                      <option key={title} value={title} />
+                    ))}
+                  </datalist>
+                )}
                 {(() => {
                   const episodeField = (name: string) =>
                     /^episode_(titre|video_file|statut|date_programmation|date_sortie)$/.test(name);

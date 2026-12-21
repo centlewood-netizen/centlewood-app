@@ -2,13 +2,12 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import AuthGate from '../../../components/AuthGate';
 import HlsPlayer, { type PlayerEvent } from '../../../components/HlsPlayer';
 import { useI18n } from '../../../components/I18nProvider';
 import {
   ApiError,
-  apiRequest,
   createSeriesPlaybackIdentity,
   getSeriesDetail,
   getSeriesListStatus,
@@ -22,13 +21,6 @@ import type {
   SeriesDetail,
   SeriesEpisode,
 } from '../../../lib/catalog-types';
-
-type Comment = {
-  id: number;
-  content: string;
-  author: string;
-  created_at: string;
-};
 
 function formatDate(value: string | null, locale: Locale): string {
   if (!value) return '';
@@ -57,11 +49,6 @@ export default function SeriesWatchClient({
     [series.seasons],
   );
   const [selectedEpisode, setSelectedEpisode] = useState<SeriesEpisode | null>(null);
-  const [comments, setComments] = useState<Comment[]>([]);
-  const [commentText, setCommentText] = useState('');
-  const [commentError, setCommentError] = useState('');
-  const [commentsLoading, setCommentsLoading] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
   const [inList, setInList] = useState(false);
   const [listLoading, setListLoading] = useState(true);
   const [listError, setListError] = useState('');
@@ -126,34 +113,6 @@ export default function SeriesWatchClient({
   }, [authenticated, episodes, initialEpisodeId, playerRoute]);
 
   useEffect(() => {
-    if (!selectedEpisode || !authenticated) {
-      setComments([]);
-      setCommentText('');
-      setCommentError('');
-      return;
-    }
-
-    const controller = new AbortController();
-    setCommentsLoading(true);
-    setCommentError('');
-    apiRequest<Comment[]>(`series/episodes/${selectedEpisode.id}/comments/`, {
-      signal: controller.signal,
-    })
-      .then(setComments)
-      .catch((error: unknown) => {
-        if (controller.signal.aborted) return;
-        setCommentError(
-          error instanceof Error ? error.message : t('loadCommentsError'),
-        );
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setCommentsLoading(false);
-      });
-
-    return () => controller.abort();
-  }, [authenticated, selectedEpisode, t]);
-
-  useEffect(() => {
     playbackIdentity.current = null;
     playbackSequence.current = 0;
     lastHeartbeatAt.current = 0;
@@ -181,35 +140,6 @@ export default function SeriesWatchClient({
   useEffect(() => () => {
     if (nextEpisodeTimer.current) clearTimeout(nextEpisodeTimer.current);
   }, []);
-
-  async function submitComment(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!selectedEpisode || !commentText.trim()) return;
-
-    setSubmitting(true);
-    setCommentError('');
-    try {
-      const comment = await apiRequest<Comment>(
-        `series/episodes/${selectedEpisode.id}/comments/`,
-        {
-          method: 'POST',
-          body: JSON.stringify({ content: commentText.trim() }),
-        },
-      );
-      setComments((current) => [...current, comment]);
-      setCommentText('');
-    } catch (error: unknown) {
-      if (error instanceof ApiError && error.status === 401) {
-        setCommentError(t('loginToComment'));
-      } else {
-        setCommentError(
-          error instanceof Error ? error.message : t('postCommentError'),
-        );
-      }
-    } finally {
-      setSubmitting(false);
-    }
-  }
 
   async function toggleList() {
     if (!hasAuthTokens()) {
@@ -495,47 +425,6 @@ export default function SeriesWatchClient({
               <p className="catalog-empty">{t('noVideo')}</p>
             )}
             {playbackError && <p className="status" role="alert">{playbackError}</p>}
-            <section className="comments-panel" aria-labelledby="comments-title">
-              <div className="catalog-heading">
-                <h2 id="comments-title">{t('comments')}</h2>
-                <span>{comments.length.toString().padStart(2, '0')} {t('reviews')}</span>
-              </div>
-              {commentsLoading ? (
-                <p className="status" role="status">{t('loadingComments')}</p>
-              ) : comments.length === 0 ? (
-                <p className="catalog-empty">{t('noComments')}</p>
-              ) : (
-                <ul className="comment-list">
-                  {comments.map((comment) => (
-                    <li className="comment-item" key={comment.id}>
-                      <strong>{comment.author}</strong>
-                      <time dateTime={comment.created_at}>
-                        {new Date(comment.created_at).toLocaleDateString(locale, {
-                          timeZone: 'UTC',
-                        })}
-                      </time>
-                      <p>{comment.content}</p>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <form className="comment-form" onSubmit={submitComment}>
-                <label htmlFor="episode-comment">{t('yourComment')}</label>
-                <textarea
-                  id="episode-comment"
-                  value={commentText}
-                  onChange={(event) => setCommentText(event.target.value)}
-                  placeholder={t('addComment')}
-                  maxLength={2000}
-                  required
-                  rows={3}
-                />
-                <button type="submit" className="episode-play" disabled={submitting}>
-                  {submitting ? t('publishing') : t('publish')}
-                </button>
-                {commentError && <p className="status" role="alert">{commentError}</p>}
-              </form>
-            </section>
           </div>
         </div>
       )}

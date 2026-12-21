@@ -61,16 +61,23 @@ export default function LoginPage() {
               onChange={(event) => setUsername(event.target.value)}
             />
           </label>
-          <label>
-            {t('password')}
+          <div className="login-password-field">
+            <div className="login-password-heading">
+              <label htmlFor="login-password">{t('password')}</label>
+              <a href={localePath('/accounts/password/reset/', locale)}>
+                {t('forgotPassword')}
+              </a>
+            </div>
             <input
+              id="login-password"
               type="password"
               autoComplete="current-password"
               required
               value={password}
               onChange={(event) => setPassword(event.target.value)}
             />
-          </label>
+          </div>
+          <p className="profile-form-help">Les sous-comptes se connectent avec le Gmail du titulaire et le mot de passe défini pour leur profil.</p>
           <button className="episode-play" type="submit" disabled={submitting}>
             {submitting ? t('loading') : t('loginSubmit')}
           </button>

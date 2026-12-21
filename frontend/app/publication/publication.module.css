@@ -1,0 +1,47 @@
+.page {
+  display: grid;
+  gap: 24px;
+  padding-top: 40px;
+  padding-bottom: 56px;
+}
+
+.heading {
+  display: grid;
+  gap: 10px;
+  max-width: 760px;
+}
+
+.heading h1,
+.heading p {
+  margin: 0;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.action {
+  display: flex;
+  min-height: 74px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.action:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+.error {
+  color: var(--danger, #c23b3b);
+}

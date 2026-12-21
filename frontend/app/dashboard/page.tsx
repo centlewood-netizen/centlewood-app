@@ -1,5 +1,5 @@
-import AdminPanel from './AdminPanel';
+import HomePage from '../page';
 
 export default function DashboardPage() {
-  return <AdminPanel panel="overview" />;
+  return <HomePage />;
 }

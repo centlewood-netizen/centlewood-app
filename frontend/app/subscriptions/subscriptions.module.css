@@ -71,6 +71,18 @@
 .resultError { color: #f05050; }
 .resultActions { display: flex; justify-content: center; margin-top: 28px; }
 .resultActions a { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.testBadge { display: inline-flex; align-items: center; width: max-content; margin: 6px 8px 0 2px; padding: 5px 10px; border: 1px solid #e9c84b; border-radius: 999px; color: #f2d45f; font-size: 11px; font-weight: 900; letter-spacing: .08em; }
+.modalBackdrop { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; padding: 20px; background: #000b; }
+.modal { position: relative; display: grid; gap: 14px; width: min(100%, 440px); padding: 32px; border: 1px solid #d8c273; border-radius: 20px; background: #111; box-shadow: 0 20px 80px #000b; }
+.modal h2 { margin: 0; color: #f2c62c; font-size: 28px; }
+.modal p { margin: 0; color: #bbb; line-height: 1.5; }
+.modal label { display: grid; gap: 7px; color: #eee; font-size: 14px; }
+.modal input { min-height: 48px; padding: 0 12px; border: 1px solid #444; border-radius: 8px; outline-color: #d8c273; background: #090909; color: #fff; font: inherit; }
+.modal .continue { margin-top: 4px; }
+.modalClose { position: absolute; top: 10px; right: 14px; border: 0; background: none; color: #ddd; cursor: pointer; font-size: 28px; }
+.cardDetails { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.paypal-sandbox-button { max-width: 430px; margin: 4px 4px 0 82px; }
+.paypal-sandbox-button [role='alert'] { color: #ffb5b5; }
 
 @media (max-width: 620px) {
   .page { padding-top: 34px; }
@@ -84,4 +96,5 @@
   .visa, .mastercard, .amex { width: 78px; height: 45px; border-radius: 6px; font-size: 18px; }
   .mastercard i { width: 31px; height: 31px; }
   .logos_paypal, .logos_lumicash, .logos_flutterwave { font-size: 25px; }
+  .paypal-sandbox-button { margin-left: 44px; }
 }

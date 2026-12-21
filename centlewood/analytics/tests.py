@@ -117,8 +117,13 @@ class SecurityActivityTests(TestCase):
 
 
 class AnalyticsApiPermissionTests(SimpleTestCase):
-    def test_analytics_json_endpoints_reject_non_staff_users(self):
-        user = SimpleNamespace(pk=17, is_authenticated=True, is_staff=False)
+    def test_analytics_json_endpoints_reject_staff_non_superusers(self):
+        user = SimpleNamespace(
+            pk=17,
+            is_authenticated=True,
+            is_staff=True,
+            is_superuser=False,
+        )
         factory = APIRequestFactory()
 
         for route_name in ('analytics:dashboard', 'analytics:logs'):
@@ -128,10 +133,26 @@ class AnalyticsApiPermissionTests(SimpleTestCase):
             response = resolve(url).func(request)
             self.assertEqual(response.status_code, 403)
 
+    def test_analytics_json_endpoints_reject_superuser_member_tokens(self):
+        user = SimpleNamespace(
+            pk=17,
+            is_authenticated=True,
+            is_staff=True,
+            is_superuser=True,
+        )
+        factory = APIRequestFactory()
+
+        for route_name in ('analytics:dashboard', 'analytics:logs'):
+            url = reverse(route_name)
+            request = factory.get(url)
+            force_authenticate(request, user=user, token={'account_type': 'member'})
+            response = resolve(url).func(request)
+            self.assertEqual(response.status_code, 403)
+
 
 @override_settings(ALLOWED_HOSTS=['testserver'])
 class AnalyticsAdminViewTests(TestCase):
-    def test_analytics_pages_require_staff(self):
+    def test_analytics_pages_require_superuser(self):
         client = Client()
         self.assertEqual(client.get(reverse('analytics:dashboard')).status_code, 403)
         self.assertEqual(client.get(reverse('analytics:logs')).status_code, 403)
@@ -147,6 +168,15 @@ class AnalyticsAdminViewTests(TestCase):
         client = Client()
         client.force_login(user)
         self.assertEqual(client.get(reverse('analytics:dashboard')).status_code, 200)
+        Film.objects.create(
+            titre='Recent analytics fixture',
+            description='Test',
+            poster='analytics-recent.jpg',
+            video_file='analytics-recent.mp4',
+            date_sortie=date.today(),
+            realisateur='Test',
+            acteurs='Test',
+        )
         PlatformActivity.objects.create(user=user, action='login_failed', target='Tentative')
         content_type = ContentType.objects.get_for_model(self._get_test_film_model())
         LogEntry.objects.create(
@@ -173,7 +203,14 @@ class AnalyticsAdminViewTests(TestCase):
             analytics_consent=True,
         )
         analytics_response = client.get(reverse('analytics:dashboard'), {'period': 'week'})
+        self.assertEqual(analytics_response.status_code, 200)
         analytics_data = analytics_response.json()
+        for period in ('month', 'year'):
+            period_response = client.get(
+                reverse('analytics:dashboard'),
+                {'period': period},
+            )
+            self.assertEqual(period_response.status_code, 200)
         self.assertEqual(analytics_data['total_views'], 1)
         self.assertEqual(analytics_data['watch_hours'], 2)
         self.assertEqual(analytics_data['active_subscribers'], 1)
@@ -193,6 +230,19 @@ class AnalyticsAdminViewTests(TestCase):
                 expected_target,
                 [row['target'] for row in response.json()['rows']],
             )
+
+    def test_staff_non_superuser_cannot_open_analytics_pages(self):
+        user = User.objects.create_user(
+            username='limited-analytics-staff',
+            email='limited-analytics-staff@example.invalid',
+            password='Test-only-password-123!',
+            is_staff=True,
+        )
+        client = Client()
+        client.force_login(user)
+
+        self.assertEqual(client.get(reverse('analytics:dashboard')).status_code, 403)
+        self.assertEqual(client.get(reverse('analytics:logs')).status_code, 403)
 
     @staticmethod
     def _get_test_film_model():

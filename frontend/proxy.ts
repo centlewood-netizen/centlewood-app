@@ -106,7 +106,44 @@ export function proxy(request: NextRequest) {
       `${pathname}${request.nextUrl.search}`,
       backendUrl,
     );
-    return NextResponse.rewrite(targetUrl);
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set('x-forwarded-host', request.nextUrl.host);
+    requestHeaders.set('x-forwarded-proto', request.nextUrl.protocol.slice(0, -1));
+    return NextResponse.rewrite(targetUrl, { request: { headers: requestHeaders } });
+  }
+
+  const passwordResetPath = pathname.match(
+    /^\/(?:(fr|en|sw|rn))?(\/accounts\/password\/reset(?:\/.*)?)$/,
+  );
+  if (passwordResetPath) {
+    const locale = passwordResetPath[1] || preferredLocale(request);
+    const backendUrl =
+      process.env.BACKEND_API_INTERNAL_URL || 'http://127.0.0.1:8000';
+    const targetUrl = new URL(
+      `/${locale}${passwordResetPath[2]}${request.nextUrl.search}`,
+      backendUrl,
+    );
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set('x-forwarded-host', request.nextUrl.host);
+    requestHeaders.set('x-forwarded-proto', request.nextUrl.protocol.slice(0, -1));
+    return NextResponse.rewrite(targetUrl, { request: { headers: requestHeaders } });
+  }
+
+  const localizedGoogleAuth = pathname.match(/^\/(fr|en|sw|rn)(\/accounts\/google\/.*)$/);
+  const unlocalizedGoogleAuth = pathname.match(/^\/accounts\/google\/.*$/);
+  if (localizedGoogleAuth || unlocalizedGoogleAuth) {
+    const locale = localizedGoogleAuth?.[1] || preferredLocale(request);
+    const googlePath = localizedGoogleAuth?.[2] || pathname;
+    const backendUrl =
+      process.env.BACKEND_API_INTERNAL_URL || 'http://127.0.0.1:8000';
+    const targetUrl = new URL(
+      `/${locale}${googlePath}${request.nextUrl.search}`,
+      backendUrl,
+    );
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set('x-forwarded-host', request.nextUrl.host);
+    requestHeaders.set('x-forwarded-proto', request.nextUrl.protocol.slice(0, -1));
+    return NextResponse.rewrite(targetUrl, { request: { headers: requestHeaders } });
   }
 
   const accountUi = pathname.match(/^\/accounts\/(?!google\/).*/);

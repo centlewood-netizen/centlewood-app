@@ -160,10 +160,13 @@ export default function HlsPlayer({
           <video
             ref={videoRef}
             controls
+            controlsList="nodownload"
+            disablePictureInPicture
             playsInline
             preload="metadata"
             poster={poster ?? undefined}
             aria-label={title}
+            onContextMenu={(event) => event.preventDefault()}
           />
         </div>
         <p className="status" role="status">{message}</p>

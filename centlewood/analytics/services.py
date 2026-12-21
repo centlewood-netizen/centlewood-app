@@ -5,6 +5,7 @@ from django.db import transaction
 from django.db.models import F
 from django.utils import timezone
 
+from abonnement.services import active_member_profile, update_profile_media_state
 from .models import PlatformActivity, PlaybackSession
 
 PLAYBACK_TOKEN_SALT = 'centlewood.analytics.playback'
@@ -88,6 +89,29 @@ def _resolve_content(content_type, content_id):
     raise InvalidPlayback('Type de contenu invalide')
 
 
+def _record_member_progress(request, content_type, content_id, position, duration):
+    profile = active_member_profile(request)
+    if profile is None:
+        return
+    if content_type == 'film':
+        from centlewood.films.models import Film
+
+        target = Film.objects.only('pk').get(pk=content_id)
+    elif content_type == 'series':
+        from centlewood.series.models import Episode
+
+        target = Episode.objects.only('pk').get(pk=content_id)
+    else:
+        return
+    update_profile_media_state(
+        profile,
+        'progress',
+        target,
+        position_seconds=position,
+        duration_seconds=duration,
+    )
+
+
 @transaction.atomic
 def record_playback_heartbeat(*, request, payload):
     content_type = payload.get('content_type', '')
@@ -124,6 +148,7 @@ def record_playback_heartbeat(*, request, payload):
         raise InvalidPlayback('Cette session appartient à un autre utilisateur')
 
     if created:
+        _record_member_progress(request, content_type, content_id, position, duration)
         return session
 
     if sequence <= session.last_heartbeat_sequence:
@@ -152,4 +177,5 @@ def record_playback_heartbeat(*, request, payload):
         'user',
     ])
     session.refresh_from_db(fields=['watched_seconds'])
+    _record_member_progress(request, content_type, content_id, position, duration)
     return session

@@ -236,6 +236,28 @@ class SerieModelTests(TestCase):
 		self.assertEqual(seasons.count(), 1)
 		self.assertEqual(seasons.get().numero, 1)
 
+	def test_mini_series_inherits_publication_status_for_new_season(self):
+		serie = Serie.objects.create(
+			titre='Published mini test',
+			description='Test description',
+			createur=self.user,
+			type_serie='mini_serie',
+			statut='publie',
+		)
+		admin_instance = SerieAdmin(Serie, admin.site)
+		request = RequestFactory().get('/admin/series/serie/add/')
+		request.user = self.user
+		form = SimpleNamespace(
+			instance=serie,
+			save_m2m=lambda: None,
+			cleaned_data={},
+		)
+
+		admin_instance.save_related(request, form, [], change=False)
+
+		season = Saison.objects.get(serie=serie)
+		self.assertEqual(season.statut, 'publie')
+
 	def test_season_release_date_defaults_to_series_publication_date(self):
 		serie = Serie.objects.create(
 			titre='Published test',

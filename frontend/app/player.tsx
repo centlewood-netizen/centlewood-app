@@ -69,7 +69,17 @@ export default function HlsPlayer({ trailer, onClose }: { trailer: Trailer; onCl
           <button type="button" className="player-close" onClick={onClose} aria-label={t('closePlayer')}>×</button>
         </div>
         <div className="video-frame">
-          <video ref={videoRef} controls playsInline preload="metadata" poster={trailer.thumbnail ?? undefined} aria-label={trailer.title} />
+          <video
+            ref={videoRef}
+            controls
+            controlsList="nodownload"
+            disablePictureInPicture
+            playsInline
+            preload="metadata"
+            poster={trailer.thumbnail ?? undefined}
+            aria-label={trailer.title}
+            onContextMenu={(event) => event.preventDefault()}
+          />
         </div>
         <p className="status" role="status">{message}</p>
       </section>

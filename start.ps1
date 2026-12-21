@@ -49,7 +49,7 @@ if (!$backendReady) {
     throw "Django et sa base de données ne sont pas devenus disponibles via $backendUrl"
 }
 
-& $python $managePy migrate --noinput
+& $python $managePy migrate --fake-initial --noinput
 if ($LASTEXITCODE -ne 0) {
     throw 'Impossible d’appliquer les migrations Django. Consulte les erreurs de base de données ci-dessus.'
 }

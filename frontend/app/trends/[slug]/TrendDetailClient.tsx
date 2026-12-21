@@ -59,6 +59,7 @@ export default function TrendDetailClient({
       .then((data) => {
         setTrend(data);
         setLikes(data.likes);
+        setLiked(data.user_liked);
       })
       .catch((requestError: unknown) => {
         if (!controller.signal.aborted) {
@@ -114,8 +115,20 @@ export default function TrendDetailClient({
       const result = episode
         ? await toggleTrendEpisodeLike(episode.id)
         : await toggleTrendLike(slug);
-      setLiked(result.liked);
-      setLikes(result.likes);
+      if (episode) {
+        setTrend((current) => current && ({
+          ...current,
+          seasons: current.seasons.map((season) => ({
+            ...season,
+            episodes: season.episodes.map((item) => item.id === episode.id
+              ? { ...item, likes: result.likes, user_liked: result.liked }
+              : item),
+          })),
+        }));
+      } else {
+        setLiked(result.liked);
+        setLikes(result.likes);
+      }
     } catch (requestError: unknown) {
       setActionError(requestError instanceof ApiError && requestError.status === 401
         ? t('loginToLikeTrend')
@@ -193,7 +206,7 @@ export default function TrendDetailClient({
               <article className="episode-row" key={episode.id}>
                 <div>
                   <p className="eyebrow">{t('season')} {episode.season_number} · {t('episode')} {episode.number}</p>
-                  <h3>{episode.title}</h3>
+                  <h3>{episode.title || `${t('episode')} ${episode.number}`}</h3>
                   <p>{episode.description}</p>
                 </div>
                 <div className="series-actions">
@@ -204,8 +217,13 @@ export default function TrendDetailClient({
                   ) : (
                     <button className="episode-play" type="button" disabled>{t('videoUnavailable')}</button>
                   )}
-                  <button type="button" className="filter-chip" onClick={() => toggleLike(episode)}>
-                    ♥ {episode.likes}
+                  <button
+                    type="button"
+                    className="filter-chip"
+                    aria-pressed={episode.user_liked}
+                    onClick={() => toggleLike(episode)}
+                  >
+                    {episode.user_liked ? '♥' : '♡'} {episode.likes}
                   </button>
                 </div>
               </article>
@@ -216,7 +234,7 @@ export default function TrendDetailClient({
       {selectedEpisode?.video_url && (
         <HlsPlayer
           source={selectedEpisode.video_url}
-          title={selectedEpisode.title}
+          title={selectedEpisode.title || `${t('episode')} ${selectedEpisode.number}`}
           poster={selectedEpisode.thumbnail || trend.thumbnail}
           onClose={closePlayer}
         />

@@ -27,7 +27,7 @@ echo Check the backend window for startup errors before launching the frontend.
 exit /b 1
 
 :backend_ready
-"%~dp0env\Scripts\python.exe" "%~dp0manage.py" migrate --noinput
+"%~dp0env\Scripts\python.exe" "%~dp0manage.py" migrate --fake-initial --noinput
 if errorlevel 1 (
     echo ERROR: Django database migrations failed. Check the database connection and migration output above.
     exit /b 1

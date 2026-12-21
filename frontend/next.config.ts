@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
     proxyClientMaxBodySize: '500mb',
   },
   allowedDevOrigins: (
-    process.env.NEXT_ALLOWED_DEV_ORIGINS || '192.168.1.144'
+    process.env.NEXT_ALLOWED_DEV_ORIGINS || '192.168.1.144,192.168.88.20'
   )
     .split(',')
     .map((origin) => origin.trim())

@@ -469,6 +469,29 @@ body:has(.adminDashboard) :global(.site-footer) { display: none; }
 .adminDashboard :global(.admin-chart-grid) {
   gap: 16px;
 }
+.adminDashboard :global(.analytics-chart-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.adminDashboard :global(.analytics-line-chart),
+.adminDashboard :global(.analytics-bars) { min-width: 0; padding: 17px; }
+.adminDashboard :global(.analytics-line-chart svg) { display: block; width: 100%; height: auto; overflow: visible; color: #7b818c; font: 10px 'Manrope', sans-serif; }
+.adminDashboard :global(.analytics-line-chart h3),
+.adminDashboard :global(.analytics-bars h3) { margin: 0 0 16px; color: #343840; font-size: 13px; font-weight: 800; }
+.adminDashboard :global(.analytics-legend) { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 12px; color: #717783; font-size: 10px; }
+.adminDashboard :global(.analytics-legend span) { display: inline-flex; align-items: center; gap: 6px; }
+.adminDashboard :global(.analytics-legend i) { width: 9px; height: 9px; border-radius: 50%; }
+.adminDashboard :global(.analytics-bars) { display: grid; align-content: start; gap: 13px; }
+.adminDashboard :global(.analytics-bar) { display: grid; grid-template-columns: minmax(110px, 1fr) minmax(80px, 2fr) 36px; align-items: center; gap: 10px; color: #646a75; font-size: 10px; }
+.adminDashboard :global(.analytics-bar > i) { height: 9px; overflow: hidden; border-radius: 8px; background: #f0f1f4; }
+.adminDashboard :global(.analytics-bar > i b) { display: block; height: 100%; border-radius: inherit; }
+.adminDashboard :global(.analytics-bar strong) { color: #262a31; text-align: right; }
+.adminDashboard :global(.analytics-catalog-grid) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.adminDashboard :global(.analytics-detail-tools) { display: flex; flex-wrap: wrap; align-items: end; gap: 14px; padding: 14px; border: 1px solid #e8e9ed; border-radius: 9px; background: #fff; }
+.adminDashboard :global(.analytics-detail-tools label) { display: grid; gap: 6px; color: #737985; font-size: 10px; }
+.adminDashboard :global(.analytics-detail-tools input),
+.adminDashboard :global(.analytics-detail-tools select) { min-height: 36px; min-width: 180px; padding: 7px 10px; border: 1px solid #e0e2e6; border-radius: 6px; background: #fff; color: #343840; font: inherit; font-size: 11px; }
+.adminDashboard :global(.analytics-detail-tools > span) { margin-left: auto; padding-bottom: 10px; color: #737985; font-size: 11px; }
+.adminDashboard :global(.analytics-detail-table) { min-width: 900px; }
+.adminDashboard :global(.analytics-detail-table td:nth-child(2)) { max-width: 340px; white-space: normal; overflow-wrap: anywhere; }
+.adminDashboard :global(.analytics-test-note) { margin: -4px 0 0; color: #858b96; font-size: 11px; }
 .adminDashboard :global(.admin-stat),
 .adminDashboard :global(.admin-card),
 .adminDashboard :global(.admin-chart) {
@@ -746,6 +769,13 @@ body:has(.adminDashboard[data-admin-theme="dark"]) {
 .adminDashboard[data-admin-theme="dark"] :global(.admin-toolbar label),
 .adminDashboard[data-admin-theme="dark"] :global(.admin-filter) { color: #a0a6b0; }
 .adminDashboard[data-admin-theme="dark"] :global(.admin-stat strong) { color: #f0f2f5; }
+.adminDashboard[data-admin-theme="dark"] :global(.analytics-line-chart h3),
+.adminDashboard[data-admin-theme="dark"] :global(.analytics-bars h3),
+.adminDashboard[data-admin-theme="dark"] :global(.analytics-bar strong) { color: #edf0f4; }
+.adminDashboard[data-admin-theme="dark"] :global(.analytics-detail-tools) { border-color: #303640; background: #1b1f26; }
+.adminDashboard[data-admin-theme="dark"] :global(.analytics-detail-tools input),
+.adminDashboard[data-admin-theme="dark"] :global(.analytics-detail-tools select) { border-color: #303640; background: #20242b; color: #edf0f4; }
+.adminDashboard[data-admin-theme="dark"] :global(.analytics-bar > i) { background: #303640; }
 .adminDashboard[data-admin-theme="dark"] :global(.admin-table) { background: #1b1f26; }
 .adminDashboard[data-admin-theme="dark"] :global(.admin-table tbody tr:hover td) { background: #292719; }
 .adminDashboard[data-admin-theme="dark"] :global(.admin-panel-content > .admin-filter select),
@@ -824,6 +854,9 @@ body:has(.adminDashboard[data-admin-theme="dark"]) {
 }
 
 @media (max-width: 600px) {
+  .adminDashboard :global(.analytics-chart-grid) { grid-template-columns: 1fr; }
+  .adminDashboard :global(.analytics-catalog-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .adminDashboard :global(.analytics-detail-tools > span) { width: 100%; margin-left: 0; }
   .adminDashboard :global(.admin-panel-heading) {
     align-items: flex-start;
     flex-direction: column;

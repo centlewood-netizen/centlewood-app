@@ -4,6 +4,27 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+
+def _load_local_env_file():
+    """Read simple KEY=VALUE lines for direct local Django runs; process env wins."""
+    env_path = BASE_DIR / '.env'
+    if not env_path.is_file():
+        return
+    for raw_line in env_path.read_text(encoding='utf-8').splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith('#') or '=' not in line:
+            continue
+        key, value = line.split('=', 1)
+        key = key.strip()
+        value = value.strip()
+        if key and not key.startswith('export '):
+            if len(value) >= 2 and value[0] == value[-1] and value[0] in {'"', "'"}:
+                value = value[1:-1]
+            os.environ.setdefault(key, value)
+
+
+_load_local_env_file()
+
 SECRET_KEY = os.environ.get(
     'DJANGO_SECRET_KEY',
     'dev-only-insecure-centlewood-secret-key',
@@ -18,7 +39,7 @@ ALLOWED_HOSTS = [
     host.strip()
     for host in os.environ.get(
         'DJANGO_ALLOWED_HOSTS',
-        'localhost,127.0.0.1',
+        'localhost,127.0.0.1,192.168.1.144',
     ).split(',')
     if host.strip()
 ]
@@ -55,6 +76,7 @@ INSTALLED_APPS = [
     'allauth.socialaccount',
     'allauth.socialaccount.providers.google',
     'centlewood.users.apps.UsersConfig',
+    'centlewood.team_management.apps.TeamManagementConfig',
     'centlewood.films.apps.FilmsConfig',
     'centlewood.series.apps.SeriesConfig',
     'centlewood.tendances.apps.TendancesConfig',
@@ -122,8 +144,12 @@ FRONTEND_BASE_URL = os.environ.get(
 
 # Flutterwave credentials are server-only; never expose the secret key to Next.js.
 FLUTTERWAVE_SECRET_KEY = os.environ.get('FLUTTERWAVE_SECRET_KEY', '').strip()
+FLUTTERWAVE_PUBLIC_KEY = os.environ.get('FLUTTERWAVE_PUBLIC_KEY', '').strip()
+FLUTTERWAVE_SECRET_HASH = os.environ.get('FLUTTERWAVE_SECRET_HASH', '').strip()
 FLUTTERWAVE_CURRENCY = os.environ.get('FLUTTERWAVE_CURRENCY', 'USD').strip().upper()
 FLUTTERWAVE_PAYMENT_OPTIONS = os.environ.get('FLUTTERWAVE_PAYMENT_OPTIONS', 'card').strip()
+PAYPAL_SANDBOX_CLIENT_ID = os.environ.get('PAYPAL_SANDBOX_CLIENT_ID', '').strip()
+PAYPAL_SANDBOX_CLIENT_SECRET = os.environ.get('PAYPAL_SANDBOX_CLIENT_SECRET', '').strip()
 
 # Contact form email delivery (use a Gmail app password for Gmail SMTP).
 CONTACT_EMAIL = os.environ.get('CONTACT_EMAIL', 'centlewood@gmail.com')
@@ -151,7 +177,15 @@ SOCIALACCOUNT_PROVIDERS = {
         'AUTH_PARAMS': {'access_type': 'online'},
     }
 }
+if GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET:
+    SOCIALACCOUNT_PROVIDERS['google']['APP'] = {
+        'client_id': GOOGLE_CLIENT_ID,
+        'secret': GOOGLE_CLIENT_SECRET,
+        'key': '',
+    }
 SOCIALACCOUNT_QUERY_EMAIL = True
+SOCIALACCOUNT_EMAIL_AUTHENTICATION = True
+SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
 ACCOUNT_SIGNUP_FIELDS = ['email*', 'password1*', 'password2*']
 ACCOUNT_EMAIL_VERIFICATION = 'optional'
 ACCOUNT_LOGIN_METHODS = {'email'}
@@ -237,7 +271,7 @@ REST_FRAMEWORK = {
         'django_filters.rest_framework.DjangoFilterBackend',
     ],
     'DEFAULT_AUTHENTICATION_CLASSES': [
-        'rest_framework_simplejwt.authentication.JWTAuthentication',
+        'centlewood.authentication.MemberAwareJWTAuthentication',
         'rest_framework.authentication.SessionAuthentication',
     ],
     'DEFAULT_THROTTLE_CLASSES': [
@@ -268,6 +302,8 @@ CSRF_TRUSTED_ORIGINS = [
 
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
+USE_X_FORWARDED_HOST = True
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 ELASTICSEARCH_DSL = {
     'default': {

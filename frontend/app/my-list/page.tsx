@@ -10,7 +10,7 @@ import { localePath } from '../../lib/i18n';
 export default function MyListPage() {
   const { locale, t } = useI18n();
   const [items, setItems] = useState<UserListItem[]>([]);
-  const [category, setCategory] = useState<'all' | 'film' | 'series' | 'trend'>('all');
+  const [category, setCategory] = useState<'all' | 'film' | 'series' | 'trend' | 'trailer'>('all');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [removingId, setRemovingId] = useState<number | null>(null);
@@ -55,11 +55,12 @@ export default function MyListPage() {
     ? items
     : items.filter((item) => item.content_type === category);
 
-  const categories: { value: 'all' | 'film' | 'series' | 'trend'; label: string }[] = [
+  const categories: { value: 'all' | 'film' | 'series' | 'trend' | 'trailer'; label: string }[] = [
     { value: 'all', label: t('myListAll') },
     { value: 'film', label: t('filmsNav') },
     { value: 'series', label: t('seriesNav') },
     { value: 'trend', label: t('trendsNav') },
+    { value: 'trailer', label: t('trailersNav') },
   ];
 
   return (
@@ -108,7 +109,9 @@ export default function MyListPage() {
                     ? localePath(`/films/${item.slug}`, locale)
                     : item.content_type === 'trend' && item.slug
                       ? localePath(`/trends/${item.slug}`, locale)
-                      : localePath(`/series/${item.content_id}`, locale);
+                      : item.content_type === 'trailer'
+                        ? localePath(`/trailers?play=${item.content_id}`, locale)
+                        : localePath(`/series/${item.content_id}`, locale);
                   return (
                     <article className="trailer-card" key={item.id}>
                       <Link className="home-content-link" href={href}>

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useRouter } from 'next/navigation';
 import { apiRequest } from '../../lib/api';
 import { localePath } from '../../lib/i18n';
 import { useI18n } from '../../components/I18nProvider';
@@ -9,7 +10,11 @@ import AdminThemeToggle, { useAdminTheme } from '../admin/AdminThemeToggle';
 import styles from '../admin/AdminDashboard.module.css';
 
 type Panel = 'overview' | 'analytics' | 'logs' | 'users' | 'user-edit' | 'trends';
-type DashboardData = { films_count: number; series_count: number; posts_count: number };
+type DashboardData = {
+  films_count: number | null;
+  series_count: number | null;
+  posts_count: number | null;
+};
 type UserRecord = {
   id: number;
   username: string;
@@ -30,14 +35,27 @@ type AnalyticsData = {
   top_week: { content_title: string; type_label: string; views: number; watched_seconds: number }[];
   chart_data: {
     labels: string[];
-    datasets: { label: string; data: number[] }[];
-    watchDatasets: { label: string; data: number[] }[];
+    datasets: { label: string; data: number[]; borderColor: string }[];
+    watchDatasets: { label: string; data: number[]; borderColor: string }[];
     hourLabels: string[];
     hourData: number[];
     genderLabels: string[];
     genderData: number[];
     countryLabels: string[];
     countryData: number[];
+  };
+  catalog: Record<string, number>;
+  content_details: { id: number; type: string; title: string; status: string; views: number; watch_seconds: number; completions: number; interactions: number; created_at: string | null }[];
+  content_activity: { labels: string[]; created_data: number[] };
+  subscriptions: {
+    total: number; legacy_total: number; legacy_active: number; created_in_period: number; active: number; expired: number; canceled: number;
+    payments_successful: number; payments_failed: number; payments_pending: number;
+    simulated_amount: string; simulated_amount_period: string;
+    by_plan: { label: string; plan: string; total: number }[];
+    by_provider: { provider: string; successful: number; simulated_amount: string }[];
+    labels: string[]; created_data: number[]; paid_data: number[];
+    recent_payments: { id: number; user__username: string; user__email: string; provider: string; plan_type: string; status: string; amount: string; currency: string; created_at: string; paid_at: string | null; provider_transaction_id: string }[];
+    recent_subscriptions: { id: number; user__username: string; plan_type: string; status: string; max_screens: number; max_profiles: number; start_date: string; end_date: string; created_at: string }[];
   };
 };
 type ActivityData = {
@@ -148,11 +166,44 @@ function message(error: unknown, fallback: string): string {
   return error instanceof Error ? error.message : fallback;
 }
 
+function AnalyticsLineChart({ title, labels, datasets }: { title: string; labels: string[]; datasets: { label: string; data: number[]; color: string }[] }) {
+  const width = 760, height = 250, left = 46, right = 18, top = 18, bottom = 38;
+  const values = datasets.flatMap((dataset) => dataset.data);
+  const max = Math.max(1, ...values);
+  const x = (index: number, length: number) => left + (length <= 1 ? 0 : index * (width - left - right) / (length - 1));
+  const y = (value: number) => top + (height - top - bottom) * (1 - value / max);
+  const ticks = [0, .25, .5, .75, 1];
+  return <section className="admin-chart analytics-line-chart">
+    <h3>{title}</h3>
+    {!labels.length ? <p>Aucune donnée pour cette période.</p> : <>
+      <div className="analytics-legend">{datasets.map((dataset) => <span key={dataset.label}><i style={{ background: dataset.color }} />{dataset.label}</span>)}</div>
+      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={title}>
+        {ticks.map((tick) => <g key={tick}><line x1={left} x2={width - right} y1={y(max * tick)} y2={y(max * tick)} stroke="currentColor" opacity=".12" /><text x={left - 8} y={y(max * tick) + 4} textAnchor="end">{Math.round(max * tick)}</text></g>)}
+        {datasets.map((dataset) => {
+          const points = dataset.data.map((value, index) => `${x(index, labels.length)},${y(value)}`).join(' ');
+          return <g key={dataset.label}><polyline points={points} fill="none" stroke={dataset.color} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+            {dataset.data.map((value, index) => <circle key={`${index}-${value}`} cx={x(index, labels.length)} cy={y(value)} r="4" fill={dataset.color}><title>{`${labels[index]} · ${dataset.label}: ${value}`}</title></circle>)}</g>;
+        })}
+        {[0, Math.floor((labels.length - 1) / 2), labels.length - 1].filter((value, index, all) => all.indexOf(value) === index).map((index) => <text key={index} x={x(index, labels.length)} y={height - 8} textAnchor={index === 0 ? 'start' : index === labels.length - 1 ? 'end' : 'middle'}>{labels[index]}</text>)}
+      </svg>
+    </>}
+  </section>;
+}
+
+function AnalyticsBars({ title, rows }: { title: string; rows: { label: string; value: number; color: string }[] }) {
+  const max = Math.max(1, ...rows.map((row) => row.value));
+  return <section className="admin-chart analytics-bars"><h3>{title}</h3>{rows.length ? rows.map((row) => <div className="analytics-bar" key={row.label}>
+    <span>{row.label}</span><i><b style={{ width: `${row.value * 100 / max}%`, background: row.color }} /></i><strong>{row.value}</strong>
+  </div>) : <p>Aucune donnée.</p>}</section>;
+}
+
 export default function AdminPanel({ panel, userId }: { panel: Panel; userId?: string }) {
   const { locale } = useI18n();
+  const router = useRouter();
   const { isDark, toggleTheme } = useAdminTheme();
   const words = text[locale];
   const [data, setData] = useState<DashboardData | AnalyticsData | ActivityData | TrendStats | Page<UserRecord> | UserRecord | null>(null);
+  const [isSuperuser, setIsSuperuser] = useState<boolean | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [period, setPeriod] = useState('week');
@@ -161,6 +212,30 @@ export default function AdminPanel({ panel, userId }: { panel: Panel; userId?: s
   const [category, setCategory] = useState('all');
   const [page, setPage] = useState(1);
   const [saved, setSaved] = useState(false);
+  const [contentFilter, setContentFilter] = useState('all');
+  const [contentSearch, setContentSearch] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    apiRequest<{ is_superuser: boolean; account_type: 'owner' | 'member' }>('auth/profile/').then((profile) => {
+      if (!active) return;
+      const canViewAdminTools = profile.is_superuser && profile.account_type !== 'member';
+      setIsSuperuser(canViewAdminTools);
+      if (!canViewAdminTools && ['analytics', 'logs', 'users', 'user-edit'].includes(panel)) {
+        router.replace(localePath('/dashboard/admin', locale));
+      }
+    }).catch((profileError: unknown) => {
+      if (!active) return;
+      setIsSuperuser(false);
+      setError(message(profileError, words.error));
+      if (['analytics', 'logs', 'users', 'user-edit'].includes(panel)) {
+        router.replace(localePath('/dashboard/admin', locale));
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [locale, panel, router, words.error]);
 
   const loadData = useCallback(async () => {
     setError('');
@@ -221,6 +296,16 @@ export default function AdminPanel({ panel, userId }: { panel: Panel; userId?: s
         : panel === 'users' || panel === 'user-edit' ? words.users
           : panel === 'trends' ? words.trends : words.title;
 
+  if (['analytics', 'logs', 'users', 'user-edit'].includes(panel) && isSuperuser !== true) {
+    return (
+      <main className={styles.adminDashboard} data-admin-theme={isDark ? 'dark' : 'light'}>
+        <p className="admin-dashboard-status" role="status">
+          {isSuperuser === null ? words.loading : words.unauthorized}
+        </p>
+      </main>
+    );
+  }
+
   return (
     <main className={styles.adminDashboard} data-admin-theme={isDark ? 'dark' : 'light'}>
       <aside className="admin-sidebar">
@@ -232,15 +317,19 @@ export default function AdminPanel({ panel, userId }: { panel: Panel; userId?: s
           <Link className={`admin-sidebar-link${panel === 'overview' ? ' active' : ''}`} href={localePath('/dashboard/admin', locale)}>
             <span aria-hidden="true">⌂</span>{words.home}
           </Link>
-          <Link className={`admin-sidebar-link${panel === 'analytics' ? ' active' : ''}`} href={localePath('/dashboard/admin/analytics', locale)}>
-            <span aria-hidden="true">▥</span>{words.analytics}
-          </Link>
-          <Link className={`admin-sidebar-link${panel === 'logs' ? ' active' : ''}`} href={localePath('/dashboard/admin/logs', locale)}>
-            <span aria-hidden="true">☷</span>{words.logs}
-          </Link>
-          <Link className={`admin-sidebar-link${panel === 'users' || panel === 'user-edit' ? ' active' : ''}`} href={localePath('/dashboard/admin/users', locale)}>
-            <span aria-hidden="true">♟</span>{words.users}
-          </Link>
+          {isSuperuser && (
+            <>
+              <Link className={`admin-sidebar-link${panel === 'analytics' ? ' active' : ''}`} href={localePath('/dashboard/admin/analytics', locale)}>
+                <span aria-hidden="true">▥</span>{words.analytics}
+              </Link>
+              <Link className={`admin-sidebar-link${panel === 'logs' ? ' active' : ''}`} href={localePath('/dashboard/admin/logs', locale)}>
+                <span aria-hidden="true">☷</span>{words.logs}
+              </Link>
+              <Link className={`admin-sidebar-link${panel === 'users' || panel === 'user-edit' ? ' active' : ''}`} href={localePath('/dashboard/admin/users', locale)}>
+                <span aria-hidden="true">♟</span>{words.users}
+              </Link>
+            </>
+          )}
         </nav>
         <Link className="admin-sidebar-logout" href={localePath('/logout-confirm', locale)}>
           <span aria-hidden="true">⇥</span>{words.logout}
@@ -311,9 +400,13 @@ export default function AdminPanel({ panel, userId }: { panel: Panel; userId?: s
               [words.series, data.series_count],
               [words.news, data.posts_count],
             ].map(([label, count]) => <div className="admin-stat" key={label}><span>{label}</span><strong>{count}</strong></div>)}
-            <Link className="admin-card" href={localePath('/dashboard/admin/analytics', locale)}>{words.analytics} →</Link>
-            <Link className="admin-card" href={localePath('/dashboard/admin/logs', locale)}>{words.logs} →</Link>
-            <Link className="admin-card" href={localePath('/dashboard/admin/users', locale)}>{words.users} →</Link>
+            {isSuperuser && (
+              <>
+                <Link className="admin-card" href={localePath('/dashboard/admin/analytics', locale)}>{words.analytics} →</Link>
+                <Link className="admin-card" href={localePath('/dashboard/admin/logs', locale)}>{words.logs} →</Link>
+                <Link className="admin-card" href={localePath('/dashboard/admin/users', locale)}>{words.users} →</Link>
+              </>
+            )}
             <Link className="admin-card" href={localePath('/dashboard/trends', locale)}>{words.trends} →</Link>
             <Link className="admin-card" href="/admin/">{words.go} Django admin →</Link>
           </div>
@@ -330,15 +423,54 @@ export default function AdminPanel({ panel, userId }: { panel: Panel; userId?: s
                 [words.peak, data.peak_hour],
               ].map(([label, value]) => <div className="admin-stat" key={label}><span>{label}</span><strong>{value}</strong></div>)}
             </div>
-            <h2>{words.top}</h2>
-            <div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>{words.content}</th><th>{words.type}</th><th>{words.views}</th></tr></thead>
-              <tbody>{data.top_week.map((item, index) => <tr key={`${item.content_title}-${index}`}><td>{item.content_title}</td><td>{item.type_label}</td><td>{item.views}</td></tr>)}</tbody>
-            </table></div>
-            <div className="admin-chart-grid">
-              {data.chart_data.datasets.map((dataset) => <section className="admin-chart" key={dataset.label}><h3>{dataset.label}</h3>
-                {dataset.data.map((value, index) => <div className="admin-bar-row" key={`${dataset.label}-${index}`}><span>{data.chart_data.labels[index]}</span><i><b style={{ width: `${Math.min(100, value * 100 / Math.max(1, ...dataset.data))}%` }} /></i><strong>{value}</strong></div>)}
-              </section>)}
+            <h2>Catalogue complet du site</h2>
+            <div className="admin-stat-grid analytics-catalog-grid">
+              {[
+                ['Films', data.catalog.films], ['Parties de films', data.catalog.film_parts], ['Bandes-annonces', data.catalog.trailers],
+                ['Séries', data.catalog.series], ['Épisodes', data.catalog.series_episodes], ['Épisodes vidéo', data.catalog.film_episodes],
+                ['Tendances', data.catalog.trends], ['Épisodes tendance', data.catalog.trend_episodes], ['Actualités', data.catalog.news_posts],
+              ].map(([label, value]) => <div className="admin-stat" key={label}><span>{label}</span><strong>{value}</strong></div>)}
             </div>
+            <div className="admin-chart-grid analytics-chart-grid">
+              <AnalyticsLineChart title="Vues des médias par période" labels={data.chart_data.labels} datasets={data.chart_data.datasets.map((dataset) => ({ label: dataset.label, data: dataset.data, color: dataset.borderColor }))} />
+              <AnalyticsLineChart title="Heures regardées par période" labels={data.chart_data.labels} datasets={data.chart_data.watchDatasets.map((dataset) => ({ label: dataset.label, data: dataset.data, color: dataset.borderColor }))} />
+              <AnalyticsLineChart title="Abonnements et paiements réussis" labels={data.subscriptions.labels} datasets={[
+                { label: 'Nouveaux abonnements', data: data.subscriptions.created_data, color: '#e0b900' },
+                { label: 'Paiements test réussis', data: data.subscriptions.paid_data, color: '#32a879' },
+              ]} />
+              <AnalyticsLineChart title="Contenus ajoutés au catalogue" labels={data.content_activity.labels} datasets={[
+                { label: 'Nouveaux contenus', data: data.content_activity.created_data, color: '#8b6cf6' },
+              ]} />
+              <AnalyticsBars title="Abonnements par formule · offres actuelles" rows={data.subscriptions.by_plan.map((row, index) => ({ label: row.label, value: row.total, color: ['#e0b900', '#36a2eb', '#32a879', '#8b6cf6'][index % 4] }))} />
+              <AnalyticsBars title="Paiements test réussis par fournisseur" rows={data.subscriptions.by_provider.map((row, index) => ({ label: `${row.provider} · ${row.simulated_amount}`, value: row.successful, color: ['#e0b900', '#36a2eb', '#32a879', '#8b6cf6'][index % 4] }))} />
+            </div>
+            <h2>Détail de chaque contenu · {data.period_label}</h2>
+            <div className="admin-toolbar analytics-detail-tools">
+              <label>Type de contenu<select value={contentFilter} onChange={(event) => setContentFilter(event.target.value)}><option value="all">Tous</option>{Array.from(new Set(data.content_details.map((item) => item.type))).sort().map((type) => <option key={type}>{type}</option>)}</select></label>
+              <label>Rechercher<input type="search" value={contentSearch} onChange={(event) => setContentSearch(event.target.value)} placeholder="Titre du contenu" /></label>
+              <span>{data.content_details.filter((item) => (contentFilter === 'all' || item.type === contentFilter) && item.title.toLowerCase().includes(contentSearch.toLowerCase())).length} contenu(s)</span>
+            </div>
+            <div className="admin-table-wrap"><table className="admin-table analytics-detail-table"><thead><tr><th>Type</th><th>Contenu</th><th>État</th><th>Vues</th><th>Heures visionnées</th><th>Fin de lecture</th><th>Engagements</th></tr></thead>
+              <tbody>{data.content_details.filter((item) => (contentFilter === 'all' || item.type === contentFilter) && item.title.toLowerCase().includes(contentSearch.toLowerCase())).map((item) => <tr key={`${item.type}-${item.id}`}><td>{item.type}</td><td>{item.title}</td><td>{item.status}</td><td>{item.views}</td><td>{(item.watch_seconds / 3600).toFixed(1)}</td><td>{item.completions}</td><td>{item.interactions}</td></tr>)}</tbody>
+            </table></div>
+            <h2>Abonnements activés · {data.period_label}</h2>
+            <p className="analytics-test-note">Les montants et transactions affichés sont des simulations de test, pas des revenus réellement encaissés.</p>
+            <div className="admin-stat-grid">
+              {[
+                ['Abonnements créés sur la période', data.subscriptions.created_in_period], ['Abonnements actuellement actifs', data.subscriptions.active + data.subscriptions.legacy_active],
+                ['Expirés', data.subscriptions.expired], ['Annulés', data.subscriptions.canceled], ['Paiements test réussis', data.subscriptions.payments_successful],
+                ['Échecs de paiement', data.subscriptions.payments_failed], ['Paiements en attente', data.subscriptions.payments_pending],
+                ['Montant simulé sur la période', `${data.subscriptions.simulated_amount_period} USD`], ['Montant simulé cumulé', `${data.subscriptions.simulated_amount} USD`],
+              ].map(([label, value]) => <div className="admin-stat" key={label}><span>{label}</span><strong>{value}</strong></div>)}
+            </div>
+            <h2>Transactions de la période · paiements simulés</h2>
+            <div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Date</th><th>Compte</th><th>Formule</th><th>Fournisseur</th><th>État</th><th>Montant simulé</th><th>Référence</th></tr></thead>
+              <tbody>{data.subscriptions.recent_payments.map((payment) => <tr key={payment.id}><td>{new Date(payment.created_at).toLocaleString(locale)}</td><td>{payment.user__username}<br />{payment.user__email}</td><td>{payment.plan_type}</td><td>{payment.provider}</td><td>{payment.status}</td><td>{payment.amount} {payment.currency}</td><td>{payment.provider_transaction_id || '—'}</td></tr>)}</tbody>
+            </table></div>
+            <h2>Historique des abonnements activés</h2>
+            <div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Date de création</th><th>Compte</th><th>Formule</th><th>État</th><th>Écrans</th><th>Profils</th><th>Expiration</th></tr></thead>
+              <tbody>{data.subscriptions.recent_subscriptions.map((subscription) => <tr key={subscription.id}><td>{new Date(subscription.created_at).toLocaleString(locale)}</td><td>{subscription.user__username}</td><td>{subscription.plan_type}</td><td>{subscription.status}</td><td>{subscription.max_screens}</td><td>{subscription.max_profiles}</td><td>{new Date(subscription.end_date).toLocaleDateString(locale)}</td></tr>)}</tbody>
+            </table></div>
           </>
         )}
         {panel === 'trends' && data && 'trends_count' in data && (
